@@ -38,7 +38,7 @@
   </ol>
   <div class="flex-col">
 
-    {{{bigStatBox actor false "vampire_traits.bloodPotency"}}}
+    {{{bigStatBox actor false "vampire_traits.generation"}}}
 
     <div class="kInput statBox big">
       <h4>
@@ -115,51 +115,13 @@
         {{/each}}
       </tbody>
     </table>
-    {{!-- Devotions --}}
-    <table class="item-table">
-      <thead>
-        <tr class="item-row header">
-          <th class="cell header first"> 
-            <span class="collapsible button fas fa-minus-square"> </span>
-            <span class="sortable button" data-type="devotion">{{localize "MTA.Devotions"}}<i class="fas fa-sort"></i> </span>
-          </th>
-          {{#each inventory.devotion.dataset}}
-            <th class="cell header"> {{this}} </th>
-          {{/each}}
-          <th class="cell header"> </th>
-          <th class="cell header button item-create" data-type="devotion">{{ localize "MTA.ButtonAdd" }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {{#each inventory.devotion.items as |item iid|}}
-          <tr class="item-row item" data-item-id="{{item._id}}">
-            <td class="cell item-name first {{#if @last}} lastRow {{/if}}" data-item-id="{{item._id}}">
-              <div class="item-name-wrapper">
-                <div class="item-image" style="background-image: url({{item.img}})"></div>
-                <span> {{item.name}} </span>
-              </div>
-            </td>
-            <td class="cell {{#if @last}} lastRow {{/if}}"> {{system.cost.value}} {{localize "MTA.Vitae"}} {{#if system.cost.perTurn}} (turn) {{/if}} </td>
-            <td class="cell {{#if @last}} lastRow {{/if}}"> {{system.action}} </td>
-            <td class="cell {{#if @last}} lastRow {{/if}}"> 
-              {{#if system.effects }}<i class="activeIcon {{#if system.effectsActive}} fas {{else}} far {{/if}} fa-dot-circle" title="Effects active" data-item-id="{{item._id}}"></i>{{/if}}
-              <i class="favicon {{#if system.isFavorite}} fas {{else}} far {{/if}} fa-star" title="Favorite" data-item-id="{{item._id}}"></i>
-            </td>
-            <td class="cell edit-delete {{#if @last}} lastRow {{/if}}">
-              <span class="button stoneButton item-edit" data-item-id="{{item._id}}" title="{{ localize 'MTA.EditItem' }}"><i class="fas fa-edit"></i></span>
-              <span class="button stoneButton item-delete" data-item-id="{{item._id}}" title="{{ localize 'MTA.DeleteItem' }}"><i class="fas fa-times-circle"></i></span>
-            </td>
-          </tr>
-        {{/each}}
-      </tbody>
-    </table>
     {{!-- Rites and Miracles --}}
     <table class="item-table">
       <thead>
         <tr class="item-row header">
           <th class="cell header first"> 
             <span class="collapsible button fas fa-minus-square"> </span>
-            <span class="sortable button" data-type="rite">{{localize "MTA.RitesAndMiracles"}}<i class="fas fa-sort"></i> </span>
+            <span class="sortable button" data-type="rite">{{localize "MTA.Rites"}}<i class="fas fa-sort"></i> </span>
           </th>
           {{#each inventory.rite.dataset}}
             <th class="cell header"> {{this}} </th>
@@ -182,79 +144,6 @@
             <td class="cell {{#if @last}} lastRow {{/if}}"> {{#if system.withstand}} {{system.withstandType}} {{system.withstand}} {{/if}}</td>
             <td class="cell {{#if @last}} lastRow {{/if}}">
               {{#if system.effects }}<i class="activeIcon {{#if system.effectsActive}} fas {{else}} far {{/if}} fa-dot-circle" title="Effects active" data-item-id="{{item._id}}"></i>{{/if}}
-              <i class="favicon {{#if system.isFavorite}} fas {{else}} far {{/if}} fa-star" title="Favorite" data-item-id="{{item._id}}"></i>
-            </td>
-            <td class="cell edit-delete {{#if @last}} lastRow {{/if}}">
-              <span class="button stoneButton item-edit" data-item-id="{{item._id}}" title="{{ localize 'MTA.EditItem' }}"><i class="fas fa-edit"></i></span>
-              <span class="button stoneButton item-delete" data-item-id="{{item._id}}" title="{{ localize 'MTA.DeleteItem' }}"><i class="fas fa-times-circle"></i></span>
-            </td>
-          </tr>
-        {{/each}}
-      </tbody>
-    </table>
-    {{!-- Coils --}}
-    <table class="item-table">
-      <thead>
-        <tr class="item-row header">
-          <th class="cell header first"> 
-            <span class="collapsible button fas fa-minus-square"> </span>
-            <span class="sortable button" data-type="coil">{{localize "MTA.Coils"}}<i class="fas fa-sort"></i> </span>
-          </th>
-          {{#each inventory.coil.dataset}}
-            <th class="cell header"> {{this}} </th>
-          {{/each}}
-          <th class="cell header"> </th>
-          <th class="cell header button item-create" data-type="coil">{{ localize "MTA.ButtonAdd" }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {{#each inventory.coil.items as |item iid|}}
-          <tr class="item-row item" data-item-id="{{item._id}}">
-            <td class="cell item-name first {{#if @last}} lastRow {{/if}}" data-item-id="{{item._id}}">
-              <div class="item-name-wrapper">
-                <div class="item-image" style="background-image: url({{item.img}})"></div>
-                <span> {{item.name}} </span>
-              </div>
-            </td>
-            <td class="cell {{#if @last}} lastRow {{/if}}"> {{system.rating}} </td>
-            <td class="cell {{#if @last}} lastRow {{/if}}"> {{system.mystery}} </td>
-            <td class="cell {{#if @last}} lastRow {{/if}}"> 
-              <i class="favicon {{#if system.isFavorite}} fas {{else}} far {{/if}} fa-star" title="Favorite" data-item-id="{{item._id}}"></i>
-            </td>
-            <td class="cell edit-delete {{#if @last}} lastRow {{/if}}">
-              <span class="button stoneButton item-edit" data-item-id="{{item._id}}" title="{{ localize 'MTA.EditItem' }}"><i class="fas fa-edit"></i></span>
-              <span class="button stoneButton item-delete" data-item-id="{{item._id}}" title="{{ localize 'MTA.DeleteItem' }}"><i class="fas fa-times-circle"></i></span>
-            </td>
-          </tr>
-        {{/each}}
-      </tbody>
-    </table>
-    {{!-- Scales --}}
-    <table class="item-table">
-      <thead>
-        <tr class="item-row header">
-          <th class="cell header first"> 
-            <span class="collapsible button fas fa-minus-square"> </span>
-            <span class="sortable button" data-type="scale">{{localize "MTA.VampScales"}}<i class="fas fa-sort"></i> </span>
-          </th>
-          {{#each inventory.scale.dataset}}
-            <th class="cell header"> {{this}} </th>
-          {{/each}}
-          <th class="cell header"> </th>
-          <th class="cell header button item-create" data-type="scale">{{ localize "MTA.ButtonAdd" }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {{#each inventory.scale.items as |item iid|}}
-          <tr class="item-row item" data-item-id="{{item._id}}">
-            <td class="cell item-name first {{#if @last}} lastRow {{/if}}" data-item-id="{{item._id}}">
-              <div class="item-name-wrapper">
-                <div class="item-image" style="background-image: url({{item.img}})"></div>
-                <span> {{item.name}} </span>
-              </div>
-            </td>
-            <td class="cell {{#if @last}} lastRow {{/if}}"> {{system.mystery}} </td>
-            <td class="cell {{#if @last}} lastRow {{/if}}"> 
               <i class="favicon {{#if system.isFavorite}} fas {{else}} far {{/if}} fa-star" title="Favorite" data-item-id="{{item._id}}"></i>
             </td>
             <td class="cell edit-delete {{#if @last}} lastRow {{/if}}">

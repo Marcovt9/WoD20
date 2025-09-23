@@ -70,14 +70,27 @@ MTA.all_traits = {
       "attributes_mental"
     ]
   },
-  skills: {
+
+  // Scion / CofD
+  skills_scion: {
     name: "MTA.Skills",
     list: [
-      "skills_physical",
-      "skills_social",
-      "skills_mental"
+      "skills_scion_1",
+      "skills_scion_2",
+      "skills_scion_3"
     ]
   },
+
+  // Vampiro V20
+  skills_vampire: {
+    name: "MTA.Abilities",
+    list: [
+      "talents",
+      "skills",
+      "knowledges"
+    ]
+  },
+
   traits: {
     name: "MTA.Traits",
     list: [
@@ -95,10 +108,10 @@ MTA.all_traits = {
     list: [
       "vampire_traits",
       "disciplines_common",
-      "disciplines_unique",
+      "disciplines_unique"
     ]
   }
-}
+};
 
 
 
@@ -128,7 +141,7 @@ MTA.attributes_mental = {
  * While new skills can freely be added, removal is not advised (as some are used for derived traits).
  * @type {Object}
  */
-MTA.skills_physical = {
+MTA.skills_scion_1 = {
     "academics": "MTA.Academics",
     "animalKen": "MTA.AnimalKen",
     "art_1": "MTA.Art",
@@ -141,7 +154,7 @@ MTA.skills_physical = {
     "control_2": "MTA.Control"
   };
   
-MTA.skills_social = {
+MTA.skills_scion_2 = {
     "craft_1": "MTA.Craft",
     "craft_2": "MTA.Craft",
     "craft_3": "MTA.Craft",
@@ -153,7 +166,7 @@ MTA.skills_social = {
     "marksmanship": "MTA.Marksmanship",
     "medicine": "MTA.Medicine"
   };
-MTA.skills_mental = {
+MTA.skills_scion_3 = {
     "melee": "MTA.Melee",
     "occult": "MTA.Occult",
     "politics": "MTA.Politics",
@@ -165,6 +178,54 @@ MTA.skills_mental = {
     "survival": "MTA.Survival",
     "thrown": "MTA.Thrown"
   };
+
+
+MTA.abilities = {
+  talents: {
+    "alertness": "MTA.Alertness",
+    "athletics": "MTA.Athletics",
+    "awareness": "MTA.Awareness",
+    "brawl": "MTA.Brawl",
+    "empathy": "MTA.Empathy",
+    "expression": "MTA.Expression",
+    "intimidation": "MTA.Intimidation",
+    "leadership": "MTA.Leadership",
+    "legerdemain": "MTA.Legerdemain",
+    "streetwise": "MTA.Streetwise",
+    "subterfuge": "MTA.Subterfuge"
+  },
+  skills: {
+    "animal_ken": "MTA.AnimalKen",
+    "archery": "MTA.Archery",
+    "commerce": "MTA.Commerce",
+    "crafts": "MTA.Crafts",
+    "drive": "MTA.Drive",
+    "etiquette": "MTA.Etiquette",
+    "firearms": "MTA.Firearms",
+    "larceny": "MTA.Larceny",
+    "melee": "MTA.Melee",
+    "performance": "MTA.Performance",
+    "ride": "MTA.Ride",
+    "stealth": "MTA.Stealth",
+    "survival": "MTA.Survival"
+  },
+  knowledges: {
+    "academics": "MTA.Academics",
+    "computer": "MTA.Computer",
+    "enigmas": "MTA.Enigmas",
+    "finance": "MTA.Finance",
+    "hearth_wisdom": "MTA.HearthWisdom",
+    "investigation": "MTA.Investigation",
+    "law": "MTA.Law",
+    "medicine": "MTA.Medicine",
+    "occult": "MTA.Occult",
+    "politics": "MTA.Politics",
+    "science": "MTA.Science",
+    "seneschal": "MTA.Seneschal",
+    "technology": "MTA.Technology",
+    "theology": "MTA.Theology"
+  }
+};
 
 /**
  * The set of Derived Traits used within the system.
@@ -225,19 +286,18 @@ MTA.meleeTypes = ["Melee", "Unarmed", "Thrown"];
 /*          Vampire                             */
 /* -------------------------------------------- */
 
-MTA.bloodPotency_levels = [
-    {vitae_per_turn: 1, max_vitae: 1},
-    {vitae_per_turn: 1, max_vitae: 10},
-    {vitae_per_turn: 2, max_vitae: 11},
-    {vitae_per_turn: 3, max_vitae: 12},
-    {vitae_per_turn: 4, max_vitae: 13},
-    {vitae_per_turn: 5, max_vitae: 15},
-    {vitae_per_turn: 6, max_vitae: 20},
-    {vitae_per_turn: 7, max_vitae: 25},
-    {vitae_per_turn: 8, max_vitae: 30},
-    {vitae_per_turn: 10, max_vitae: 50},
-    {vitae_per_turn: 15, max_vitae: 75}
-  ];
+MTA.generation_levels = {
+  13: { vitae_per_turn: 1, max_vitae: 10 },
+  12: { vitae_per_turn: 1, max_vitae: 11 },
+  11: { vitae_per_turn: 1, max_vitae: 12 },
+  10: { vitae_per_turn: 1, max_vitae: 13 },
+  9:  { vitae_per_turn: 2, max_vitae: 14 },
+  8:  { vitae_per_turn: 3, max_vitae: 15 },
+  7:  { vitae_per_turn: 4, max_vitae: 20 },
+  6:  { vitae_per_turn: 5, max_vitae: 30 },
+  5:  { vitae_per_turn: 6, max_vitae: 40 },
+  4:  { vitae_per_turn: 7, max_vitae: 50 }
+};
 MTA.actionTypes = ["Instant", "Reflexive", "Contested vs", "Contested (refl. resist.) vs", "Extended"];
 MTA.rite_withstandTypes = ["Resisted by", "Contested by"];
 
@@ -249,30 +309,34 @@ MTA.rite_withstandTypes = ["Resisted by", "Contested by"];
  * @type {Object}
  */
 MTA.disciplines_common = {
+  "animalism": "MTA.DisciplineAnimalism",
+  "auspex": "MTA.DisciplineAuspex",
   "celerity": "MTA.DisciplineCelerity",
+  "dominate": "MTA.DisciplineDominate",
   "fortitude": "MTA.DisciplineFortitude",
+  "obfuscate": "MTA.DisciplineObfuscate",
   "potence": "MTA.DisciplinePotence",
+  "presence": "MTA.DisciplinePresence",
 };
 
 MTA.disciplines_unique = {
   "abombwe": "MTA.DisciplineAbombwe",
-  "animalism": "MTA.DisciplineAnimalism",
-  "auspex": "MTA.DisciplineAuspex",
   "bardo": "MTA.DisciplineBardo",
   "chimerstry": "MTA.DisciplineChimerstry",
   "daimonion": "MTA.DisciplineDaimonion",
   "dementation": "MTA.DisciplineDementation",
-  "dominate": "MTA.DisciplineDominate",
   "flight": "MTA.DisciplineFlight",
+  "melpominee": "MTA.DisciplineMelpominee",
+  "mortis": "MTA.DisciplineMortis",
   "mytherceria": "MTA.DisciplineMytherceria",
   "necromancy": "MTA.DisciplineNecromancy",
   "obtenebration": "MTA.DisciplineObtenebration",
-  "obfuscate": "MTA.DisciplineObfuscate",
   "ogham": "MTA.DisciplineOgham",
-  "presence": "MTA.DisciplinePresence",
   "protean": "MTA.DisciplineProtean",
-  "quietus_visier": "MTA.DisciplineQuietusVisier",
+  "quietus_sorcerer": "MTA.DisciplineQuietusSorcerer",
+  "quietus_vizier": "MTA.DisciplineQuietusVizier",
   "quietus_warrior": "MTA.DisciplineQuietusWarrior",
+  "sanguinus": "MTA.DisciplineSanguinus",
   "serpentis": "MTA.DisciplineSerpentis",
   "spiritus": "MTA.DisciplineSpiritus",
   "temporis": "MTA.DisciplineTemporis",
@@ -291,10 +355,127 @@ MTA.disciplines_unique = {
  * @type {Object}
  */
  MTA.vampire_traits = {
-  "bloodPotency": "MTA.BloodPotency",
+  "generation": "MTA.Generation",
   "humanity": "MTA.Humanity"
 }
 
+MTA.clans = [
+  "MTA.Assamite",
+  "MTA.Brujah",
+  "MTA.Setite",
+  "MTA.Gangrel",
+  "MTA.Cappadocian",
+  "MTA.Lasombra",
+  "MTA.Malkavian",
+  "MTA.Nosferatu",
+  "MTA.Ravnos",
+  "MTA.Toreador",
+  "MTA.Tremere",
+  "MTA.Tzimisce",
+  "MTA.Salubri",
+  "MTA.Ventrue",
+  "MTA.Baali",
+  "MTA.BloodBrother",
+  "MTA.ChildrenOfOsiris",
+  "MTA.DaughterOfCacophony",
+  "MTA.Gargoyle",
+  "MTA.Kiasyd",
+  "MTA.Nagaraja"
+];
+
+MTA.bloodlines = {
+  "MTA.Assamite": [
+    "MTA.AssamiteSorcerer",
+    "MTA.AssamiteVizier",
+    "MTA.AssamiteWarrior"
+  ],
+  "MTA.Brujah": [
+    "MTA.Gersakkun",
+    "MTA.Hanibal",
+    "MTA.Losario",
+    "MTA.Menelaos",
+    "MTA.TrueBrujah"
+  ],
+  "MTA.Setite": [
+    "MTA.Maatkare",
+    "MTA.Nakhthorheb",
+    "MTA.Nefertiti",
+    "MTA.Seterpenre"
+  ],
+  "MTA.Gangrel": [
+    "MTA.Ahrimane",
+    "MTA.Anda",
+    "MTA.Angutik-Ingigakk",
+    "MTA.Enkidu",
+    "MTA.Lhiannan",
+    "MTA.Maharbaal",
+    "MTA.Matasuntha",
+    "MTA.Noiad"
+  ],
+  "MTA.Cappadocian": [
+    "MTA.Giovanni",
+    "MTA.Dunsirn",
+    "MTA.Pisanob",
+    "MTA.Puttanesca",
+    "MTA.Rosselini",
+    "MTA.Impundulu",
+    "MTA.Lamia",
+    "MTA.Samedi"
+  ],
+  "MTA.Lasombra": [
+    "MTA.Boukephos",
+    "MTA.Montano",
+    "MTA.Sybil",
+    "MTA.Tubalcain"
+  ],
+  "MTA.Malkavian": [
+    "MTA.Landiel",
+    "MTA.PlagueBride",
+    "MTA.Lerterimas",
+    "MTA.Nissiku"
+  ],
+  "MTA.Nosferatu": [
+    "MTA.Angiwari",
+    "MTA.Alexius",
+    "MTA.Gutka",
+    "MTA.Trajan"
+  ],
+  "MTA.Ravnos": [
+    "MTA.Brahmin",
+    "MTA.Kshatriya",
+    "MTA.Vaisyas"
+  ],
+  "MTA.Toreador": [
+    "MTA.Alexandria",
+    "MTA.Helena",
+    "MTA.Iountius",
+    "MTA.Michael"
+  ],
+  "MTA.Tremere": [
+    "MTA.HouseHashem",
+    "MTA.HouseRodolfo",
+    "MTA.HornedSociety",
+    "MTA.AurumForum"
+  ],
+  "MTA.Tzimisce": [
+    "MTA.Demdemeh",
+    "MTA.Dracon",
+    "MTA.Triglav",
+    "MTA.Yorak"
+  ],
+  "MTA.Salubri": [
+    "MTA.SalubriHealer",
+    "MTA.SalubriWarrior",
+    "MTA.SalubriWatcher"
+  ],
+  "MTA.Ventrue": [
+    "MTA.Alexander",
+    "MTA.Antonius",
+    "MTA.ArtemisOrthia",
+    "MTA.Tinia",
+    "MTA.Danava"
+  ]
+};
 
 /**
  * The set of rollable Scion traits used within the system.

@@ -77,7 +77,52 @@
             "value": 1
           }
         },
-        "skills_physical": {
+        "talents": {
+          "alertness": { "value": 0, "mod": 0, "specialties": [] },
+          "athletics": { "value": 0, "mod": 0, "specialties": [] },
+          "awareness": { "value": 0, "mod": 0, "specialties": [] },
+          "brawl": { "value": 0, "mod": 0, "specialties": [] },
+          "empathy": { "value": 0, "mod": 0, "specialties": [] },
+          "expression": { "value": 0, "mod": 0, "specialties": [] },
+          "intimidation": { "value": 0, "mod": 0, "specialties": [] },
+          "leadership": { "value": 0, "mod": 0, "specialties": [] },
+          "legerdemain": { "value": 0, "mod": 0, "specialties": [] },
+          "streetwise": { "value": 0, "mod": 0, "specialties": [] },
+          "subterfuge": { "value": 0, "mod": 0, "specialties": [] }
+        },
+        "skills": {
+          "animal_ken": { "value": 0, "mod": 0, "specialties": [] },
+          "archery": { "value": 0, "mod": 0, "specialties": [] },
+          "commerce": { "value": 0, "mod": 0, "specialties": [] },
+          "crafts": { "value": 0, "mod": 0, "specialties": [] },
+          "drive": { "value": 0, "mod": 0, "specialties": [] },
+          "etiquette": { "value": 0, "mod": 0, "specialties": [] },
+          "firearms": { "value": 0, "mod": 0, "specialties": [] },
+          "larceny": { "value": 0, "mod": 0, "specialties": [] },
+          "melee": { "value": 0, "mod": 0, "specialties": [] },
+          "performance": { "value": 0, "mod": 0, "specialties": [] },
+          "ride": { "value": 0, "mod": 0, "specialties": [] },
+          "stealth": { "value": 0, "mod": 0, "specialties": [] },
+          "survival": { "value": 0, "mod": 0, "specialties": [] }
+        },
+        "knowledges": {
+          "academics": { "value": 0, "mod": 0, "specialties": [] },
+          "computer": { "value": 0, "mod": 0, "specialties": [] },
+          "enigmas": { "value": 0, "mod": 0, "specialties": [] },
+          "finance": { "value": 0, "mod": 0, "specialties": [] },
+          "hearth_wisdom": { "value": 0, "mod": 0, "specialties": [] },
+          "investigation": { "value": 0, "mod": 0, "specialties": [] },
+          "law": { "value": 0, "mod": 0, "specialties": [] },
+          "medicine": { "value": 0, "mod": 0, "specialties": [] },
+          "occult": { "value": 0, "mod": 0, "specialties": [] },
+          "politics": { "value": 0, "mod": 0, "specialties": [] },
+          "science": { "value": 0, "mod": 0, "specialties": [] },
+          "seneschal": { "value": 0, "mod": 0, "specialties": [] },
+          "technology": { "value": 0, "mod": 0, "specialties": [] },
+          "theology": { "value": 0, "mod": 0, "specialties": [] }
+        },
+
+        "skills_scion_1": {
           "academics": {
             "value": 0,
             "mod": 0,
@@ -129,7 +174,7 @@
             "specialties": []
           }
         },
-        "skills_social": {
+        "skills_scion_2": {
           "craft_1": {
             "value": 0,
             "mod": 0,
@@ -181,7 +226,7 @@
             "specialties": []
           }
         },
-        "skills_mental": {
+        "skills_scion_3": {
           "melee": {
             "value": 0,
             "mod": 0,
@@ -324,7 +369,7 @@
         "covenant": "",
         "vampireAge": 0,
         "vampire_traits": {
-          "bloodPotency": {"value": 0},
+          "generation": {"value": 13},
           "humanity": {"value": 7}
         },
         "touchstones_vampire": {
@@ -344,44 +389,44 @@
           "max": 0
         },
         "disciplines_common": {
-          "celerity": {
-            "value": 0
-          },
-          "resilience": {
-            "value": 0
-          },
-          "vigor": {
-            "value": 0
-          },
-          "animalism": {
-            "value": 0
-          },
-          "obfuscate": {
-            "value": 0
-          },
-          "cruac": {
-            "value": 0
-          }
+          "animalism": { "value": 0 },
+          "auspex": { "value": 0 },
+          "celerity": { "value": 0 },
+          "dominate": { "value": 0 },
+          "fortitude": { "value": 0 },
+          "obfuscate": { "value": 0 },
+          "potence": { "value": 0 },
+          "presence": { "value": 0 }
         },
         "disciplines_unique": {
-          "auspex": {
-            "value": 0
-          },
-          "dominate": {
-            "value": 0
-          },
-          "majesty": {
-            "value": 0
-          },
-          "nightmare": {
-            "value": 0
-          },
-          "protean": {
-            "value": 0
-          },
-          "thebanSorcery": {
-            "value": 0
-          }
+          "abombwe": { "value": 0 },
+          "bardo": { "value": 0 },
+          "chimerstry": { "value": 0 },
+          "daimonion": { "value": 0 },
+          "dementation": { "value": 0 },
+          "flight": { "value": 0 },
+          "koldunism": { "value": 0 },
+          "melpominee": { "value": 0 },
+          "mortis": { "value": 0 },
+          "mytherceria": { "value": 0 },
+          "necromancy": { "value": 0 },
+          "obtenebration": { "value": 0 },
+          "ogham": { "value": 0 },
+          "protean": { "value": 0 },
+          "quietus_sorcerer": { "value": 0 },
+          "quietus_vizier": { "value": 0 },
+          "quietus_warrior": { "value": 0 },
+          "sanguinus": { "value": 0 },
+          "serpentis": { "value": 0 },
+          "spiritus": { "value": 0 },
+          "temporis": { "value": 0 },
+          "thaumaturgy": { "value": 0 },
+          "thanatosis": { "value": 0 },
+          "valeren_healer": { "value": 0 },
+          "valeren_warrior": { "value": 0 },
+          "valeren_watcher": { "value": 0 },
+          "vicissitude": { "value": 0 },
+          "visceratika": { "value": 0 }
         },
         "disciplines_own": {}
       }

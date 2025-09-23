@@ -106,7 +106,7 @@ export class MtAActorSheet extends foundry.appv1.sheets.ActorSheet {
     /* const data = super.getData();
     Object.assign(data.data, data.data.data)
     data.data.data = null; */ // Previous fix
-
+    
     const inventory = getInventory();
 
     //Localise inventory headers
@@ -146,35 +146,55 @@ export class MtAActorSheet extends foundry.appv1.sheets.ActorSheet {
       }
     }
 
-    if (systemData.characterType === "Vampire") sheetData.vitae_per_turn = CONFIG.MTA.bloodPotency_levels[Math.min(10, Math.max(0, systemData.vampire_traits.bloodPotency.value))].vitae_per_turn;
+    if (systemData.characterType === "Vampire") sheetData.vitae_per_turn = CONFIG.MTA.generation_levels[Math.min(10, Math.max(0, systemData.vampire_traits.generation.value))].vitae_per_turn;
 
     //Get additional attributes & skills from config file
     if (actor.type === "character") {
-      Object.entries(CONFIG.MTA.attributes_physical).forEach(([key,value], index) => {
+      // Siempre: atributos básicos
+      Object.entries(CONFIG.MTA.attributes_physical).forEach(([key,value]) => {
         if(!systemData.attributes_physical[key]) systemData.attributes_physical[key] = {value: 0};
       });
-      Object.entries(CONFIG.MTA.attributes_social).forEach(([key,value], index) => {
+      Object.entries(CONFIG.MTA.attributes_social).forEach(([key,value]) => {
         if(!systemData.attributes_social[key]) systemData.attributes_social[key] = {value: 0};
       });
-      Object.entries(CONFIG.MTA.attributes_mental).forEach(([key,value], index) => {
+      Object.entries(CONFIG.MTA.attributes_mental).forEach(([key,value]) => {
         if(!systemData.attributes_mental[key]) systemData.attributes_mental[key] = {value: 0};
       });
-      Object.entries(CONFIG.MTA.skills_physical).forEach(([key,value], index) => {
-        if(!systemData.skills_physical[key]) systemData.skills_physical[key] = {value: 0};
-      });
-      Object.entries(CONFIG.MTA.skills_social).forEach(([key,value], index) => {
-        if(!systemData.skills_social[key]) systemData.skills_social[key] = {value: 0};
-      });
-      Object.entries(CONFIG.MTA.skills_mental).forEach(([key,value], index) => {
-        if(!systemData.skills_mental[key]) systemData.skills_mental[key] = {value: 0};
-      });
-      Object.entries(CONFIG.MTA.disciplines_common).forEach(([key,value], index) => {
-        if(!systemData.disciplines_common[key]) systemData.disciplines_common[key] = {value: 0};
-      });
-      Object.entries(CONFIG.MTA.disciplines_unique).forEach(([key,value], index) => {
-        if(!systemData.disciplines_unique[key]) systemData.disciplines_unique[key] = {value: 0};
-      });
+
+      // --- Scion / CofD ---
+      if (systemData.characterType === "Scion") {
+        Object.entries(CONFIG.MTA.skills_scion_1).forEach(([key,value]) => {
+          if(!systemData.skills_scion_1[key]) systemData.skills_scion_1[key] = {value: 0};
+        });
+        Object.entries(CONFIG.MTA.skills_scion_2).forEach(([key,value]) => {
+          if(!systemData.skills_scion_2[key]) systemData.skills_scion_2[key] = {value: 0};
+        });
+        Object.entries(CONFIG.MTA.skills_scion_3).forEach(([key,value]) => {
+          if(!systemData.skills_scion_3[key]) systemData.skills_scion_3[key] = {value: 0};
+        });
+      }
+
+      // --- Vampire V20 ---
+      if (systemData.characterType === "Vampire") {
+        Object.entries(CONFIG.MTA.abilities.talents).forEach(([key,value]) => {
+          if(!systemData.talents[key]) systemData.talents[key] = {value: 0};
+        });
+        Object.entries(CONFIG.MTA.abilities.skills).forEach(([key,value]) => {
+          if(!systemData.skills[key]) systemData.skills[key] = {value: 0};
+        });
+        Object.entries(CONFIG.MTA.abilities.knowledges).forEach(([key,value]) => {
+          if(!systemData.knowledges[key]) systemData.knowledges[key] = {value: 0};
+        });
+
+        Object.entries(CONFIG.MTA.disciplines_common).forEach(([key,value]) => {
+          if(!systemData.disciplines_common[key]) systemData.disciplines_common[key] = {value: 0};
+        });
+        Object.entries(CONFIG.MTA.disciplines_unique).forEach(([key,value]) => {
+          if(!systemData.disciplines_unique[key]) systemData.disciplines_unique[key] = {value: 0};
+        });
+      }
     }
+
 
     // if (systemData.characterType === "Scion"){
     //   Object.entries(CONFIG.MTA.scion_traits).forEach(([key,value], index) => {
@@ -890,7 +910,7 @@ async _onDropItemCreate(itemData) {
           let r = '<div class="boxes">' + dots.reduce( (a,v,k) => a + `<div data-state="${v}" data-index="${k}"${markingOn&&markedBoxes[k]?' data-marked="true" title="Resistant"':''}></div>`,'') + '</div>';
           if( trackerType == 'health' && !(this.actor.type === "ephemeral")){ 
             //let dicePenalty = dots.slice(-stateHighest).reduce( (a,v) => (v>0)?a+1:a ,0);
-            let dicePenalty = this.actor.getWoundPenalties()+this.actor.system.epic_attributes.epic_stamina.mod;
+            let dicePenalty = this.actor.getWoundPenalties();
             dicePenalty = Math.min(0, dicePenalty);
             r += `<div class="info"><span>${game.i18n.localize('MTA.DicePenalty')}<b>: ${dicePenalty}</b></span></div>`;
             r += `<div class="info"><span>${game.i18n.localize('MTA.MovementPenalty')}<b>: ${dicePenalty * 2} mts.</b></span></div>`;

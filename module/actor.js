@@ -68,18 +68,34 @@ export class ActorMtA extends Actor {
 
     let attributes = [];
     if (this.type === "character") {
+      // Siempre: atributos básicos
       attributes = [
-        systemData.attributes_physical, 
-        systemData.attributes_mental, 
-        systemData.attributes_social,
-        systemData.skills_physical, 
-        systemData.skills_social, 
-        systemData.skills_mental, 
-        systemData.derivedTraits,
-        systemData.vampire_traits,
-        systemData.scion_traits
+        systemData.attributes_physical,
+        systemData.attributes_mental,
+        systemData.attributes_social
       ];
+
+      // --- Scion ---
+      if (systemData.characterType === "Scion") {
+        attributes.push(
+          systemData.skills_scion_1,
+          systemData.skills_scion_2,
+          systemData.skills_scion_3,
+          systemData.scion_traits
+        );
+      }
+
+      // --- Vampire ---
+      if (systemData.characterType === "Vampire") {
+        attributes.push(
+          systemData.talents,
+          systemData.skills,
+          systemData.knowledges,
+          systemData.vampire_traits
+        );
+      }
     }
+
     
     attributes.forEach(attribute => Object.values(attribute).forEach(trait => {
       //if(trait == undefined) console.warn("Null attribute found", attribute, this.name)
@@ -169,7 +185,7 @@ export class ActorMtA extends Actor {
       const per = systemData.attributes_mental.perception.final + epic_per;
       const int  = systemData.attributes_mental.intelligence.final + epic_int;
       const wit = systemData.attributes_mental.wits.final + epic_wit;
-      const awr = systemData.skills_physical.awareness.final;
+      const awr = systemData._physical.awareness.final;
       const ath = systemData.skills_physical.athletics.final;
       const bra = systemData.skills_physical.brawl.final;
       const mel = systemData.skills_mental.melee.final;
@@ -202,12 +218,19 @@ export class ActorMtA extends Actor {
       if (this.system.characterType == "Scion"){
         this.system.scion_traits.legend_points.max = this.system.scion_traits.legend.value * this.system.scion_traits.legend.value;
         CT.soak_lethal.value += Math.ceil( systemData.attributes_physical.stamina.final  / 2)
+        der.initiativeMod.value = awr + wit;
+        der.speed.value = (6 + dex + woundPenalty) * 2;
+      } else if (this.system.characterType == "Vampire"){
+        der.initiativeMod.value = dex + wit + this.system.disciplines_common.celerity.value;
+        der.speed.value = 20 + 3 *(dex + this.system.attributes_physical.dexterity.value);
+        // der.celerity_speed.value = 20 + 3 *(dex + this.system.attributes_physical.dexterity.value);
+      } else{
+        der.initiativeMod.value = dex + wit;
+        der.speed.value = 20 + 3 *dex;
       }
+
       
 
-
-      der.speed.value = (6 + dex + woundPenalty) * 2;
-      der.initiativeMod.value = awr + wit;
       der.health.value = systemData.health.max;
       der.perception.value = per + awr;
     }
@@ -394,7 +417,7 @@ export class ActorMtA extends Actor {
     const powerStats = { //TODO: Put in config
       Mortal: 5,
       Scion: 5,
-      Vampire: data.vampire_traits.bloodPotency?.final
+      Vampire: data.vampire_traits.generation?.final
     };
     if(!powerStats[data.characterType]) {
       return 5;
@@ -496,21 +519,36 @@ export class ActorMtA extends Actor {
     let woundPenalty = 0;
     let agg = systemData.health.max - systemData.health.aggravated;
     let lethal = systemData.health.max - systemData.health.lethal - agg;
-    // let bashing = systemData.health.max - lethal - systemData.health.value;
+    let bashing = systemData.health.max - lethal - systemData.health.bashing;
 
-    if(agg + lethal >= systemData.health.max * 0.8){
-      woundPenalty = -4;
-    }
-    else if(agg + lethal >= systemData.health.max * 0.5){
-      woundPenalty = -2;
-    }
-    else if(agg + lethal >= systemData.health.max * 0.2){
-      woundPenalty = -1;
-    }
+
 
     systemData.health.value = systemData.health.max - agg-lethal;
 
-    return woundPenalty;
+    if(systemData.characterType === "Scion"){
+    
+      if(agg + lethal >= systemData.health.max * 0.8){
+        woundPenalty = -4;
+      }
+      else if(agg + lethal >= systemData.health.max * 0.5){
+        woundPenalty = -2;
+      }
+      else if(agg + lethal >= systemData.health.max * 0.2){
+        woundPenalty = -1;
+      }
+      woundPenalty = woundPenalty + systemData.attributes_physical.stamina.final;
+    } else {
+            if(agg + lethal >= systemData.health.max * 0.8){
+        woundPenalty = -5;
+      }
+      else if(agg + lethal >= systemData.health.max * 0.5 || agg + lethal + bashing >= systemData.health.max * 0.8){
+        woundPenalty = -2;
+      }
+      else if(agg + lethal >= systemData.health.max * 0.2 || agg + lethal + bashing >= systemData.health.max * 0.5){
+        woundPenalty = -1;
+      }
+    }
+    return Math.min(woundPenalty,0);
   }
 
 
@@ -523,7 +561,7 @@ export class ActorMtA extends Actor {
     const system = this.system;
     const maxHealth_old = system.health.max;
     let maxHealth = system.derivedTraits.health.value;
-    //if(data.characterType === "Vampire") maxHealth += data.disciplines.common.resilience.value;
+    if(system.characterType === "Vampire") maxHealth = 3 + Math.max(13-system.vampire_traits.generation.value, 0) + system.attributes_physical.stamina.final;
     if(system.characterType === "Scion") maxHealth = 7 + system.scion_traits.legend.value;
 
     let diff = maxHealth - maxHealth_old;
@@ -561,16 +599,26 @@ export class ActorMtA extends Actor {
   /**
    * Calculates and sets the maximum splat-specific resource for the actor.
    * Mage: Mana (determined by Gnosis)
-   * Vampire: Vitae (determined by Blood Potency)
+   * Vampire: Vitae (determined by Generation)
    */
   calculateAndSetMaxResource() {
     const system = this.system;
-      if (system.characterType === "Vampire") { // Vitae
-      let maxResource = CONFIG.MTA.bloodPotency_levels[Math.min(10, Math.max(0, system.vampire_traits.bloodPotency.final))].max_vitae;
-      if (system.vampire_traits.bloodPotency.final < 1) maxResource = system.attributes_physical.stamina.final
+    if (system.characterType === "Vampire") {
+      const gen = system.vampire_traits.generation.final;
 
-      let obj = {}
-      obj['system.vitae.max'] = maxResource;
+      // Si no hay entrada para esa generación, usar un default
+      const level = CONFIG.MTA.generation_levels[gen] ?? { vitae_per_turn: 1, max_vitae: 10 };
+
+      let maxResource = level.max_vitae;
+
+      // Excepción: generaciones < 1 usan stamina
+      if (gen < 1) {
+        maxResource = system.attributes_physical.stamina.final;
+      }
+
+      let obj = {};
+      obj["system.vitae.max"] = maxResource;
+      obj["system.vitae.perTurn"] = level.vitae_per_turn;
       this.update(obj);
     }
 

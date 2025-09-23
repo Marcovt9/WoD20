@@ -54,22 +54,31 @@ export class DiceRollerDialogue extends Application {
     return data;
   }
   
-  _fetchInputs(html){
+  _fetchInputs(html) {
     const dicePool_userMod_input = html.find('[name="dicePoolBonus"]');
     const autoSuccess_userMod_input = html.find('[name="autoSuccess"]');
     const dicePool_difficulty_input = html.find('[name="dicePoolDifficulty"]');
+    const hasSpecialization_input = html.find('[name="hasSpecialization"]');
     const ammoPerShot_input = html.find('[name="ammoPerShot"]');
-    
-    let dicePool_userMod = dicePool_userMod_input.length ? +dicePool_userMod_input[0].value : 0;
-    let autoSuccess_userMod = autoSuccess_userMod_input.length? + autoSuccess_userMod_input[0].value : 0;
 
-    let dicePool_difficulty 
-    if(game.settings.get("mta", "showRollDifficulty")) dicePool_difficulty = dicePool_difficulty_input.length ? +dicePool_difficulty_input[0].value : 0;
-    else dicePool_difficulty = 6;
+    let dicePool_userMod = dicePool_userMod_input.length ? +dicePool_userMod_input[0].value : 0;
+    let autoSuccess_userMod = autoSuccess_userMod_input.length ? +autoSuccess_userMod_input[0].value : 0;
+
+    // dificultad: default 6 si no hay input
+    let dicePool_difficulty = dicePool_difficulty_input.length ? +dicePool_difficulty_input[0].value : 6;
+
+    // especialización: checkbox
+    let hasSpecialization = hasSpecialization_input.length ? hasSpecialization_input[0].checked : false;
 
     let ammoPerShot = ammoPerShot_input.length ? +ammoPerShot_input[0].value : 0;
-    
-    return {dicePool_userMod: dicePool_userMod, autoSuccess_userMod: autoSuccess_userMod, dicePool_difficulty: dicePool_difficulty, ammoPerShot: ammoPerShot}
+
+    return {
+      dicePool_userMod,
+      autoSuccess_userMod,
+      dicePool_difficulty,
+      hasSpecialization,
+      ammoPerShot
+    };
   }
   
   activateListeners(html) {
@@ -80,44 +89,121 @@ export class DiceRollerDialogue extends Application {
   
   async _executeRoll(html, ev) {
     const modifiers = this._fetchInputs(html);
+
     const dicePool = modifiers.dicePool_userMod;
     const autoSuccess = modifiers.autoSuccess_userMod;
     const flavor = (this.flavor || "Tirada")
-                 + (modifiers.dicePool_userMod>0 ? " + " + modifiers.dicePool_userMod : modifiers.dicePool_userMod<0 ? " - " + -modifiers.dicePool_userMod : "");
+                + (modifiers.dicePool_userMod > 0 ? " + " + modifiers.dicePool_userMod 
+                : modifiers.dicePool_userMod < 0 ? " - " + -modifiers.dicePool_userMod 
+                : "");
+
     const rollReturn = {};
-    if(this.damageRoll) await DiceRollerDialogue.rollWithDamage({dicePool: dicePool, autoSuccess: autoSuccess, rollReturn: rollReturn, flavor: flavor, blindGMRoll: this.blindGMRoll, actorOverride: this.actorOverride, weaponDamage: this.weaponDamage, armorPiercing: this.armorPiercing, itemImg: this.itemImg, itemName: this.itemName, itemRef: this.itemRef, itemDescr: this.itemDescr, spendAmmo: this.spendAmmo, ammoPerShot: modifiers.ammoPerShot, comment: this.comment});
-    else await DiceRollerDialogue.rollToChat({dicePool: dicePool, autoSuccess: autoSuccess, rollReturn: rollReturn, flavor: flavor, blindGMRoll: this.blindGMRoll, actorOverride: this.actorOverride, comment: this.comment});
-  
+
+    if (this.damageRoll) {
+      await DiceRollerDialogue.rollWithDamage({
+        dicePool,
+        autoSuccess,
+        rollReturn,
+        flavor,
+        blindGMRoll: this.blindGMRoll,
+        actorOverride: this.actor ?? this.actorOverride,
+        weaponDamage: this.weaponDamage,
+        armorPiercing: this.armorPiercing,
+        itemImg: this.itemImg,
+        itemName: this.itemName,
+        itemRef: this.itemRef,
+        itemDescr: this.itemDescr,
+        spendAmmo: this.spendAmmo,
+        ammoPerShot: modifiers.ammoPerShot,
+        comment: this.comment,
+        difficulty: modifiers.dicePool_difficulty,        // 👈 nuevo
+        hasSpecialization: modifiers.hasSpecialization   // 👈 nuevo
+      });
+    } else {
+      await DiceRollerDialogue.rollToChat({
+        dicePool,
+        autoSuccess,
+        rollReturn,
+        flavor,
+        blindGMRoll: this.blindGMRoll,
+        actorOverride: this.actor ?? this.actorOverride,
+        comment: this.comment,
+        difficulty: modifiers.dicePool_difficulty,        // 👈 nuevo
+        hasSpecialization: modifiers.hasSpecialization   // 👈 nuevo
+      });
+    }
+
     if (this.macro) {
-      this.actor.setFlag('mta', 'rollReturn', rollReturn.roll);
-      this.macro.execute({actor: this.actor, token: this.actor.token ?? this.actor.getActiveTokens[0]});
+      this.actor.setFlag("mta", "rollReturn", rollReturn.roll);
+      this.macro.execute({ actor: this.actor, token: this.actor.token ?? this.actor.getActiveTokens[0] });
     }
   }
   
-  static async _roll({dicePool=1, autoSuccess=0, exceptionalTarget=5}){
-    //Create dice pool qualities
-    const targetNumString =  "cs>="+ 7;
+  static async _roll({
+    characterType = "Vampire",   // 👈 default
+    dicePool = 1,
+    autoSuccess = 0,
+    exceptionalTarget = 5,
+    hasSpecialization = false,
+    difficulty = 6
+  }) {
+    if (characterType === "Scion") {
+      return this._rollScion({dicePool, autoSuccess, exceptionalTarget});
+    } else {
+      // default Vampire
+      return this._rollVampire({dicePool, autoSuccess, hasSpecialization, difficulty});
+    }
+  }
+
+  static async _rollScion({dicePool=1, autoSuccess=0, exceptionalTarget=5}) {
+    const targetNumString = "cs>=7";
 
     let roll = new Roll(dicePool + "d10" + targetNumString);
     await roll.evaluate();
-    //Especialización
-    for (let i = 0; i <  roll.terms[0].number; i++) {
-        if (roll.terms[0].results[i].result === 10) {
-              roll._total = roll._total+ 1;
-        }
-    }
-  
-    roll._total = roll._total + autoSuccess;
-    if(roll.total >= exceptionalTarget) roll.exceptionalSuccess = true;
 
-    console.log(roll);
+    // Especialización: cada 10 cuenta como +1 éxito
+    for (let i = 0; i < roll.terms[0].number; i++) {
+      if (roll.terms[0].results[i].result === 10) {
+        roll._total = roll._total + 1;
+      }
+    }
+
+    roll._total = roll._total + autoSuccess;
+    if (roll.total >= exceptionalTarget) roll.exceptionalSuccess = true;
+
+    return roll;
+  }
+
+  static async _rollVampire({dicePool=1, autoSuccess=0, hasSpecialization=false, difficulty=6}) {
+    // La dificultad es un parámetro (default 6)
+    const targetNumString = "cs>=" + difficulty;
+
+    let roll = new Roll(dicePool + "d10" + targetNumString);
+    await roll.evaluate();
+
+    // Si hay especialización, cada 10 cuenta como +1 éxito adicional
+    if (hasSpecialization) {
+      for (let i = 0; i < roll.terms[0].number; i++) {
+        if (roll.terms[0].results[i].result === 10) {
+          roll._total = roll._total + 1;
+        }
+      }
+    }
+
+    roll._total = roll._total + autoSuccess;
     return roll;
   }
   
 
-  static async rollToHtml({dicePool=1, autoSuccess= 0, flavor="Tirada", showFlavor=true, exceptionalTarget=5, blindGMRoll=false, rollReturn, comment=""}){   
-    
-    let roll = await DiceRollerDialogue._roll({dicePool: dicePool, autoSuccess: autoSuccess, exceptionalTarget: exceptionalTarget});
+  static async rollToHtml({dicePool = 1, autoSuccess = 0, flavor = "Tirada", showFlavor = true, exceptionalTarget = 5, blindGMRoll = false, rollReturn,
+  comment = "", 
+  actorOverride,                // 👈 añadimos esto
+  hasSpecialization = false,
+  difficulty = 6
+}) {   
+    const characterType = actorOverride?.system?.characterType ?? "Vampire"; // 👈 default
+
+    let roll = await DiceRollerDialogue._roll({characterType, dicePool: dicePool, autoSuccess: autoSuccess, exceptionalTarget: exceptionalTarget, hasSpecialization, difficulty});
     if(rollReturn) rollReturn.roll = roll;
     //Create Roll Message
     let speaker = ChatMessage.getSpeaker();
@@ -142,17 +228,21 @@ export class DiceRollerDialogue extends Application {
   }
 
   
-  static async rollToChat({dicePool=1, autoSuccess=0, exceptionalTarget=5, flavor="Tirada", blindGMRoll=false, actorOverride=undefined, rollReturn={}, comment=""}){
+  static async rollToChat({dicePool=1, autoSuccess=0, exceptionalTarget=5, flavor="Tirada", blindGMRoll=false, actorOverride=undefined, rollReturn={}, comment="",
+  hasSpecialization = false, difficulty = 6}){
     
     const templateData = {
       roll: await DiceRollerDialogue.rollToHtml({
-        dicePool: dicePool, 
-        autoSuccess: autoSuccess,
-        exceptionalTarget: exceptionalTarget, 
+        dicePool,
+        autoSuccess,
+        exceptionalTarget,
         showFlavor: false,
-        blindGMRoll: blindGMRoll,
-        rollReturn: rollReturn,
-        comment
+        blindGMRoll,
+        rollReturn,
+        comment,
+        actorOverride,             // 👈 importante
+        hasSpecialization,  // 👈 o true si corresponde
+        difficulty              // 👈 configurable
       })
     };
     
@@ -213,7 +303,10 @@ export class DiceRollerDialogue extends Application {
             showFlavor: false,
             blindGMRoll: blindGMRoll,
             rollReturn: rollReturn, 
-            comment
+            comment,
+            actorOverride,             // 👈 importante
+            hasSpecialization: false,  // 👈 o true si corresponde
+            difficulty: 6              // 👈 configurable
           })
         }],
       },

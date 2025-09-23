@@ -1,0 +1,40 @@
+<div class="attributes-flexrow">
+  <ol class="attributes-list">
+    <li class="attributes-header major flexrow">
+      <span class="attribute-header">{{ localize "MTA.Talents" }}</span>
+    </li>
+    <li class="attributes-header flexrow">
+      <span class="attribute-key">{{ localize "MTA.Skill" }}</span>
+      <span class="attribute-valueHeader">{{ localize "MTA.Value" }}</span>
+    </li>
+    {{#each config.abilities.talents as |cvalue ckey|}}
+      {{{rollableInput ../actor "talents" ckey}}}
+    {{/each}}
+  </ol>
+
+  <ol class="attributes-list">
+    <li class="attributes-header major flexrow">
+      <span class="attribute-header">{{ localize "MTA.Skills" }}</span>
+    </li>
+    <li class="attributes-header flexrow">
+      <span class="attribute-key">{{ localize "MTA.Skill" }}</span>
+      <span class="attribute-valueHeader">{{ localize "MTA.Value" }}</span>
+    </li>
+    {{#each config.abilities.skills as |cvalue ckey|}}
+      {{{rollableInput ../actor "skills" ckey}}}
+    {{/each}}
+  </ol>
+
+  <ol class="attributes-list">
+    <li class="attributes-header major flexrow">
+      <span class="attribute-header">{{ localize "MTA.Knowledges" }}</span>
+    </li>
+    <li class="attributes-header flexrow">
+      <span class="attribute-key">{{ localize "MTA.Skill" }}</span>
+      <span class="attribute-valueHeader">{{ localize "MTA.Value" }}</span>
+    </li>
+    {{#each config.abilities.knowledges as |cvalue ckey|}}
+      {{{rollableInput ../actor "knowledges" ckey}}}
+    {{/each}}
+  </ol>
+</div>

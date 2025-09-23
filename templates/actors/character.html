@@ -278,10 +278,24 @@
       <div class="tab vampirePersona" data-tab="vampirePersona">
         <div class="item-stat-block">
           <div class="form-line">
-            <label>{{localize "MTA.Clan"}}</label> <input name="system.clan" type="text" value="{{system.clan}}" data-koptions="Daeva/Gangrel/Mekhet/Nosferatu/Ventrue"/>
+            <label>{{localize "MTA.Clan"}}</label>
+            <select name="system.clan">
+              {{#each config.clans as |clanKey|}}
+                <option value="{{clanKey}}" {{#if (eq clanKey ../system.clan)}}selected{{/if}}>
+                  {{localize clanKey}}
+                </option>
+              {{/each}}
+            </select>
           </div>
+
           <div class="form-line">
-            <label>{{localize "MTA.Bloodline"}}</label> <input name="system.bloodline" type="text" value="{{system.bloodline}}" data-koptions="--Daeva--/Anvari/Children of Judas/Duchagne/Gulikan/Kallisti/Malintzin/Mortifiers of the Flesh/Nelapsi/Spina/The Asnâm/The Carnival/Toreador/Xiao/Zelani/--Gangrel--/Anavashra/Annunaku/Anubi/Barjot/Bohagande/Bruja/Carnon/Childer of the Morrigan/Dead Wolves/Matasuntha/Moroi/Nepheshim/Oberlochs/Taifa/The Mara/Vedma/--Mekhet--/Agonistes/Alucinor/Khaibit/Kuufukuji/Libitinarius/Lynx/Mnemosyne/Morbus/Norvegi/Osites/Players/Qedeshah/Sangiovanni/Tismanu/--Nosferatu--/Acteius/Azerkatil/Baddacelli/Burakumin/Calacas/Galloi/Gethsemani/Noctuku/Rakshasa/Yagnatia/--Ventrue--/Architects of the Monolith/Beni/Bron/Cassian/Deucalion/Dragolescu/Gorgons/Icarian/Licinii/Macellarius/Malkovian/Malocusians/Melissidae/Murrahin/Nahualli/Rötgrafen/Sotoha">
+            <label>{{localize "MTA.Bloodline"}}</label>
+              <select name="system.bloodline">
+                <option value="">{{localize "MTA.SelectBloodline"}}</option>
+                {{#with (lookup config.bloodlines system.clan) as |bloodlinesForClan|}}
+                  {{selectOptions bloodlinesForClan selected=../system.bloodline localize=true}}
+                {{/with}}
+              </select>
           </div>
           <div class="form-line">
             <label>{{localize "MTA.Covenant"}}</label> <input name="system.covenant" type="text" value="{{system.covenant}}" />

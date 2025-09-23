@@ -9,6 +9,8 @@ export const preloadHandlebarsTemplates = async function () {
   const templatePaths = [
     // Actor Sheet Partials
     "systems/WoD20/templates/actors/parts/base-attributes.hbs",
+    "systems/WoD20/templates/actors/parts/scion-attributes.hbs",
+    "systems/WoD20/templates/actors/parts/vampire-attributes.hbs",
     "systems/WoD20/templates/actors/parts/base-inventory.hbs",
     "systems/WoD20/templates/actors/parts/vamp-disciplines.hbs"
   ];

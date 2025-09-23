@@ -1,4 +1,4 @@
-<!--Roller para Scion-->
+<!--Roller para Scion/Vampire-->
 
 <div class="kUltraBlock">
   <div class="flexBlock">
@@ -36,6 +36,28 @@
             </div>
           </div>
         </dd>
+
+        <dt>Dificultad:</dt>
+        <dd>
+          <div class="niceNumber" onmousedown="let l = event.target.textContent; let m = this.querySelectorAll('input')[0]; if(l=='+'){m.value++; m.dispatchEvent(new Event('input'))} if(l=='−'){m.value--; m.dispatchEvent(new Event('input'))}">
+            <div class="theNumber first">
+              <span class="displayNumber">6</span>
+              <input name="dicePoolDifficulty" type="number" min="2" max="10" value="6"
+                     style="display:none;"
+                     oninput="this.previousElementSibling.textContent=this.value">
+            </div>
+            <div class="numBtns">
+              <div class="plusBtn">+</div>
+              <div class="minusBtn">−</div>
+            </div>
+          </div>
+        </dd>
+
+        <dt>Especialización:</dt>
+        <dd>
+          <input type="checkbox" name="hasSpecialization" />
+        </dd>
+
       </dl>
     </div>
 

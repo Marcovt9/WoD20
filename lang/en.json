@@ -18,6 +18,12 @@
   "MTA.Appearance": "Appearance",
   "MTA.Intelligence": "Intelligence",
   "MTA.Wits": "Wits",
+
+  "MTA.Skills": "Skills",
+  "MTA.Talents": "Talents",
+  "MTA.Knowledges": "Knowledges",
+
+  "MTA.Alertness": "Alertness",
   "MTA.Athletics": "Athletics",
   "MTA.Art": "Art",
   "MTA.Awareness": "Awareness",
@@ -29,7 +35,7 @@
   "MTA.Marksmanship": "Marksmanship",
   "MTA.Presence": "Presence",
   "MTA.Larceny": "Larceny",
-  "MTA.Stealth": "Stealth", 
+  "MTA.Stealth": "Stealth",
   "MTA.Survival": "Survival",
   "MTA.AnimalKen": "Animal Ken",
   "MTA.Empathy": "Empathy",
@@ -37,7 +43,7 @@
   "MTA.Expression": "Expression",
   "MTA.Intimidation": "Intimidation",
   "MTA.Persuasion": "Persuasion",
-  "MTA.Socialize": "Socialize", 
+  "MTA.Socialize": "Socialize",
   "MTA.Streetwise": "Streetwise",
   "MTA.Subterfuge": "Subterfuge",
   "MTA.Academics": "Academics",
@@ -46,9 +52,26 @@
   "MTA.Craft": "Craft",
   "MTA.Investigation": "Investigation",
   "MTA.Medicine": "Medicine",
-  "MTA.Occult": "Occult", 
+  "MTA.Occult": "Occult",
   "MTA.Politics": "Politics",
   "MTA.Science": "Science",
+
+  "MTA.Leadership": "Leadership",
+  "MTA.Legerdemain": "Legerdemain",
+  "MTA.Archery": "Archery",
+  "MTA.Commerce": "Commerce",
+  "MTA.Crafts": "Crafts",        
+  "MTA.Melee": "Melee",
+  "MTA.Performance": "Performance",
+  "MTA.Ride": "Ride",
+  "MTA.Enigmas": "Enigmas",
+  "MTA.Finance": "Finance",
+  "MTA.HearthWisdom": "Hearth Wisdom",
+  "MTA.Law": "Law",
+  "MTA.Seneschal": "Seneschal",
+  "MTA.Technology": "Technology",
+  "MTA.Theology": "Theology",
+
   "MTA.Virtue": "Virtue",
   "MTA.Vice": "Vice",
   "MTA.Age": "Age",
@@ -80,7 +103,6 @@
   "MTA.Vehicles": "Vehicles",
   "MTA.Merit": "Merit",
   "MTA.Merits": "Merits",
-  "MTA.Melee": "Melee",
   "MTA.Ammo": "Ammo",
   "MTA.Equipment": "Equipment",
   "MTA.Services": "Services",
@@ -98,19 +120,141 @@
   "MTA.Mental": "Mental",
   "MTA.Attribute": "Attribute",
   "MTA.Value": "Value",
-  "MTA.DisciplineCelerity": "Celerity",
-  "MTA.DisciplineResilience": "Resilience",
-  "MTA.DisciplineVigor": "Vigor",
-  "MTA.DisciplineAnimalism": "Animalism",
-  "MTA.DisciplineObfuscate": "Obfuscate",
-  "MTA.DisciplineCruac": "Crúac",
+
+  "MTA.SelectBloodline": "Select Bloodline", 
+
+  "MTA.Assamite": "Assamite",
+  "MTA.AssamiteSorcerer": "Assamite Sorcerer",
+  "MTA.AssamiteVizier": "Assamite Vizier",
+  "MTA.AssamiteWarrior": "Assamite Warrior",
+
+  "MTA.Brujah": "Brujah",
+  "MTA.Gersakkun": "Gersakkun",
+  "MTA.Hanibal": "Hanibal",
+  "MTA.Losario": "Losario",
+  "MTA.Menelaos": "Menelaos",
+  "MTA.TrueBrujah": "True Brujah",
+
+  "MTA.Setite": "Setite",
+  "MTA.Maatkare": "Maatkare",
+  "MTA.Nakhthorheb": "Nakhthorheb",
+  "MTA.Nefertiti": "Nefertiti",
+  "MTA.Seterpenre": "Seterpenre",
+
+  "MTA.Gangrel": "Gangrel",
+  "MTA.Ahrimane": "Ahrimane",
+  "MTA.Anda": "Anda",
+  "MTA.Angutik-Ingigakk": "Angutik-Ingigakk",
+  "MTA.Enkidu": "Enkidu",
+  "MTA.Lhiannan": "Lhiannan",
+  "MTA.Maharbaal": "Maharbaal",
+  "MTA.Matasuntha": "Matasuntha",
+  "MTA.Noiad": "Noiad",
+
+  "MTA.Cappadocian": "Cappadocian",
+  "MTA.Giovanni": "Giovanni",
+  "MTA.Dunsirn": "Dunsirn",
+  "MTA.Pisanob": "Pisanob",
+  "MTA.Puttanesca": "Puttanesca",
+  "MTA.Rosselini": "Rosselini",
+  "MTA.Impundulu": "Impundulu",
+  "MTA.Lamia": "Lamia",
+  "MTA.Samedi": "Samedi",
+
+  "MTA.Lasombra": "Lasombra",
+  "MTA.Boukephos": "Boukephos",
+  "MTA.Montano": "Montano",
+  "MTA.Sybil": "Sybil",
+  "MTA.Tubalcain": "Tubalcain",
+
+  "MTA.Malkavian": "Malkavian",
+  "MTA.Landiel": "Landiel",
+  "MTA.PlagueBride": "Plague Bride",
+  "MTA.Lerterimas": "Lerterimas",
+  "MTA.Nissiku": "Nissiku",
+
+  "MTA.Nosferatu": "Nosferatu",
+  "MTA.Angiwari": "Angiwar",
+  "MTA.Alexius": "Alexius",
+  "MTA.Gutka": "Gutka",
+  "MTA.Trajan": "Trajan",
+
+  "MTA.Ravnos": "Ravnos",
+  "MTA.Brahmin": "Brahmin",
+  "MTA.Kshatriya": "Kshatriya",
+  "MTA.Vaisyas": "Vaisyas",
+
+  "MTA.Toreador": "Toreador",
+  "MTA.Alexandria": "Alexandria",
+  "MTA.Helena": "Helena",
+  "MTA.Iountius": "Iountius",
+  "MTA.Michael": "Michael",
+
+  "MTA.Tremere": "Tremere",
+  "MTA.HouseHashem": "House Hashem",
+  "MTA.HouseRodolfo": "House Rodolfo",
+  "MTA.HornedSociety": "Horned Society",
+  "MTA.AurumForum": "Aurum Forum",
+
+  "MTA.Tzimisce": "Tzimisce",
+  "MTA.Demdemeh": "Demdemeh",
+  "MTA.Dracon": "Dracon",
+  "MTA.Triglav": "Triglav",
+  "MTA.Yorak": "Yorak",
+
+  "MTA.Salubri": "Salubri",
+  "MTA.SalubriHealer": "Salubri Healer",
+  "MTA.SalubriWarrior": "Salubri Warrior",
+  "MTA.SalubriWatcher": "Salubri Watcher",
+
+  "MTA.Ventrue": "Ventrue",
+  "MTA.Alexander": "Alexander",
+  "MTA.Antonius": "Antonius",
+  "MTA.ArtemisOrthia": "Artemis Orthia",
+  "MTA.Tinia": "Tinia",
+  "MTA.Danava": "Danava",
+
+  "MTA.Baali": "Baali",
+  "MTA.BloodBrother": "Blood Brother",
+  "MTA.ChildrenOfOsiris": "Children of Osiris",
+  "MTA.DaughterOfCacophony": "Daughter of Cacophony",
+  "MTA.Gargoyle": "Gargoyle",
+  "MTA.Kiasyd": "Kiasyd",
+  "MTA.Nagaraja": "Nagaraja",
+  
+
   "MTA.DisciplineAuspex": "Auspex",
+  "MTA.DisciplineCelerity": "Celerity",
   "MTA.DisciplineDominate": "Dominate",
-  "MTA.DisciplineMajesty": "Majesty",
-  "MTA.DisciplineNightmare": "Nightmare",
+  "MTA.DisciplineFortitude": "Fortitude",
+  "MTA.DisciplineObfuscate": "Obfuscate",
+  "MTA.DisciplinePotence": "Potence",
+  "MTA.DisciplinePresence": "Presence",
+
+  "MTA.DisciplineAbombwe": "Abombwe",
+  "MTA.DisciplineChimerstry": "Chimerstry",
+  "MTA.DisciplineDaimonion": "Daimonion",
+  "MTA.DisciplineDementation": "Dementation",
+  "MTA.DisciplineFlight": "Flight",
+  "MTA.DisciplineMytherceria": "Mytherceria",
+  "MTA.DisciplineNecromancy": "Necromancy",
+  "MTA.DisciplineObtenebration": "Obtenebration",
+  "MTA.DisciplineOgham": "Ogham",
   "MTA.DisciplineProtean": "Protean",
-  "MTA.DisciplineThebanSorcery": "Theban Sorcery",
-  "MTA.BloodPotency": "Blood Potency",
+  "MTA.DisciplineQuietusVisier": "Quietus Visier",
+  "MTA.DisciplineQuietusWarrior": "Quietus Warrior",
+  "MTA.DisciplineSerpentis": "Serpentis",
+  "MTA.DisciplineSpiritus": "Spiritus",
+  "MTA.DisciplineTemporis": "Temporis",
+  "MTA.DisciplineThaumaturgy": "Thaumaturgy",
+  "MTA.DisciplineThanatosis": "Thanatosis",
+  "MTA.DisciplineValerenHealer": "Valeren Healer",
+  "MTA.DisciplineValerenWarrior": "Valeren Warrior",
+  "MTA.DisciplineValerenWatcher": "Valeren Watcher",
+  "MTA.DisciplineVicissitude": "Vicissitude",
+  "MTA.DisciplineVisceratika": "Visceratika",
+
+  "MTA.Generation": "Generation",
   "MTA.Humanity": "Humanity",
   "MTA.Vitae": "Vitae",
   "MTA.VitaePerTurn": "Vitae Per Turn",
@@ -152,7 +296,6 @@
   "MTA.DicePenalty": "Dice Penalty",
   "MTA.MovementPenalty": "Movement penalty",
   "MTA.Attributes": "Attributes",
-  "MTA.Skills": "Skills",
   "MTA.Traits": "Traits",
   "MTA.Scion_traits": "Scion traits",
   "MTA.Vampire_traits": "Vampire traits",
@@ -207,7 +350,7 @@
     "wits": "Wits"    
   },
 
-  "MTA.skills_physical": {
+  "MTA.skills_scion_1": {
     "academics": "Academics",
     "animalKen": "Animal Ken",
     "art_1": "Art",
@@ -219,7 +362,7 @@
     "control_1": "Control",
     "control_2": "Control"
   },
-  "MTA.skills_social": {
+  "MTA.skills_scion_2": {
     "craft_1": "Craft",
     "craft_2": "Craft",
     "craft_3": "Craft",
@@ -231,7 +374,7 @@
     "marksmanship": "Marksmanship",
     "medicine": "Medicine"
   },
-  "MTA.skills_mental": {
+  "MTA.skills_scion_3": {
     "melee": "Melee",
     "occult": "Occult",
     "politics": "Politics",
@@ -243,6 +386,54 @@
     "survival": "Survival",
     "thrown": "Thrown"
   },
+
+
+  "MTA.talents": {
+    "alertness": "Alertness",
+    "athletics": "Athletics",
+    "awareness": "Awareness",
+    "brawl": "Brawl",
+    "empathy": "Empathy",
+    "expression": "Expression",
+    "intimidation": "Intimidation",
+    "leadership": "Leadership",
+    "legerdemain": "Legerdemain",
+    "streetwise": "Streetwise",
+    "subterfuge": "Subterfuge"
+  },
+  "MTA.skills": {
+    "animal_ken": "Animal Ken",
+    "archery": "Archery",
+    "commerce": "Commerce",
+    "crafts": "Crafts",
+    "drive": "Drive",
+    "etiquette": "Etiquette",
+    "firearms": "Firearms",
+    "larceny": "Larceny",
+    "melee": "Melee",
+    "performance": "Performance",
+    "ride": "Ride",
+    "stealth": "Stealth",
+    "survival": "Survival"
+  },
+  "MTA.knowledges": {
+    "academics": "Academics",
+    "computer": "Computer",
+    "enigmas": "Enigmas",
+    "finance": "Finance",
+    "hearth_wisdom": "Hearth Wisdom",
+    "investigation": "Investigation",
+    "law": "Law",
+    "medicine": "Medicine",
+    "occult": "Occult",
+    "politics": "Politics",
+    "science": "Science",
+    "seneschal": "Seneschal",
+    "technology": "Technology",
+    "theology": "Theology"
+  },
+
+
 
   "MTA.scion_traits":{
     "legend": "Legend",
@@ -272,7 +463,7 @@
   },
 
   "MTA.vampire_traits": {
-    "bloodPotency": "Blood Potency",
+    "generation": "Generation",
     "humanity": "Humanity"
   },
 
@@ -294,18 +485,42 @@
 
   "MTA.disciplines_common": {
     "animalism": "Animalism",
+    "auspex": "Auspex",
     "celerity": "Celerity",
-    "cruac": "Crúac",
+    "dominate": "Dominate",
+    "fortitude": "Fortitude",
     "obfuscate": "Obfuscate",
-    "resilience": "Resilience",
-    "vigor": "Vigor"
+    "potence": "Potence",
+    "presence": "Presence"
   },
   "MTA.disciplines_unique": {
-    "auspex": "Auspex",
-    "dominate": "Dominate",
-    "majesty": "Majesty",
-    "nightmare": "Nightmare",
+    "abombwe": "Abombwe",
+    "bardo": "Bardo",
+    "chimerstry": "Chimerstry",
+    "daimonion": "Daimonion",
+    "dementation": "Dementation",
+    "flight": "Flight",
+    "koldunism": "Koldunism",
+    "melpominee": "Melpominee",
+    "mortis": "Mortis",
+    "mytherceria": "Mytherceria",
+    "necromancy": "Necromancy",
+    "obtenebration": "Obtenebration",
+    "ogham": "Ogham",
     "protean": "Protean",
-    "thebanSorcery": "Theban Sorcery"
+    "quietus_sorcerer": "Quietus Sorcerer",
+    "quietus_vizier": "Quietus Vizier",
+    "quietus_warrior": "Quietus Warrior",
+    "sanguinus": "Sanguinus",
+    "serpentis": "Serpentis",
+    "spiritus": "Spiritus",
+    "temporis": "Temporis",
+    "thaumaturgy": "Thaumaturgy",
+    "thanatosis": "Thanatosis",
+    "valeren_healer": "Valeren Healer",
+    "valeren_warrior": "Valeren Warrior",
+    "valeren_watcher": "Valeren Watcher",
+    "vicissitude": "Vicissitude",
+    "visceratika": "Visceratika"
   }
 }
