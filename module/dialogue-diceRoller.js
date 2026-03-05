@@ -10,6 +10,7 @@ export class DiceRollerDialogue extends Application {
     this.blindGMRoll = blindGMRoll;
     this.options.title = title;
     this.actorOverride = actorOverride;
+    this._actorRef = actor || actorOverride || null;
     this.damageRoll = damageRoll;
     this.weaponDamage = weaponDamage;
     this.armorPiercing = armorPiercing;
@@ -48,7 +49,8 @@ export class DiceRollerDialogue extends Application {
     data.ammoPerShot = 1;
     data.penalty = this.penalty;
     data.autoSuccess = this.autoSuccess;
-    
+    data.disciplineMode = "none";
+
     if(game.settings.get("mta", "showRollDifficulty")) data.enableDifficulty = true;
 
     return data;
@@ -60,6 +62,7 @@ export class DiceRollerDialogue extends Application {
     const dicePool_difficulty_input = html.find('[name="dicePoolDifficulty"]');
     const hasSpecialization_input = html.find('[name="hasSpecialization"]');
     const ammoPerShot_input = html.find('[name="ammoPerShot"]');
+    const disciplineMode_input = html.find('[name="disciplineMode"]');
 
     let dicePool_userMod = dicePool_userMod_input.length ? +dicePool_userMod_input[0].value : 0;
     let autoSuccess_userMod = autoSuccess_userMod_input.length ? +autoSuccess_userMod_input[0].value : 0;
@@ -72,12 +75,15 @@ export class DiceRollerDialogue extends Application {
 
     let ammoPerShot = ammoPerShot_input.length ? +ammoPerShot_input[0].value : 0;
 
+    let disciplineMode = disciplineMode_input.length ? disciplineMode_input[0].value : "none";
+
     return {
       dicePool_userMod,
       autoSuccess_userMod,
       dicePool_difficulty,
       hasSpecialization,
-      ammoPerShot
+      ammoPerShot,
+      disciplineMode     // 👈 ahora todo está en uno
     };
   }
   
@@ -90,14 +96,61 @@ export class DiceRollerDialogue extends Application {
   async _executeRoll(html, ev) {
     const modifiers = this._fetchInputs(html);
 
-    const dicePool = modifiers.dicePool_userMod;
-    const autoSuccess = modifiers.autoSuccess_userMod;
+    let dicePool = modifiers.dicePool_userMod;
+    let autoSuccess = modifiers.autoSuccess_userMod;
     const flavor = (this.flavor || "Tirada")
                 + (modifiers.dicePool_userMod > 0 ? " + " + modifiers.dicePool_userMod 
                 : modifiers.dicePool_userMod < 0 ? " - " + -modifiers.dicePool_userMod 
                 : "");
 
     const rollReturn = {};
+
+    // 👇 Intentar obtener el actor de forma robusta
+    let actor = this.actor || this.actorOverride || null;
+
+    // Si no es un Actor real, descartamos
+    if (!(actor instanceof Actor)) {
+      actor = null;
+    }
+
+    // Si sigue vacío, buscamos el "character" asignado al usuario
+    if (!actor && game.user.character) {
+      actor = game.user.character;
+    }
+
+    // Si tampoco, probamos con el primer token controlado
+    if (!actor && canvas.tokens.controlled.length > 0) {
+      actor = canvas.tokens.controlled[0].actor;
+    }
+
+    if (!actor) {
+      console.warn("DiceRollerDialogue: no se encontró actor, no se aplican disciplinas físicas.");
+    } 
+
+    // 👇 APLICAR DISCIPLINAS FÍSICAS SOLO PARA VAMPIRO
+    if (modifiers.disciplineMode !== "none" && actor) {
+      let disciplineValue = 0;
+
+      const strLabel = game.i18n.localize("MTA.attributes_physical.strength");
+      const dexLabel = game.i18n.localize("MTA.attributes_physical.dexterity");
+      const staLabel = game.i18n.localize("MTA.attributes_physical.stamina");
+
+      if (this.flavor.includes(strLabel)) {
+        disciplineValue = actor.system?.disciplines_common?.potence?.value || 0;
+      } else if (this.flavor.includes(dexLabel)) {
+        disciplineValue = actor.system?.disciplines_common?.celerity?.value || 0;
+      } else if (this.flavor.includes(staLabel)) {
+        disciplineValue = actor.system?.disciplines_common?.fortitude?.value || 0;
+      }
+
+      if (disciplineValue > 0) {
+        if (modifiers.disciplineMode === "dice") {
+          dicePool += disciplineValue;
+        } else if (modifiers.disciplineMode === "autosuccess") {
+          autoSuccess += disciplineValue;
+        }
+      }
+    }
 
     if (this.damageRoll) {
       await DiceRollerDialogue.rollWithDamage({

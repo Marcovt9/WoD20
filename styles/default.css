@@ -214,7 +214,7 @@
   --color-message: Green; */
 
 }
-/**
+
 .mta-sheet input[type="text"], input[type="number"], input[type="password"], input[type="datetime-local"] {
     width: calc(100% - 2px);
     min-width: 20px;
@@ -2490,52 +2490,169 @@ td .checkBox input + span:before {
 
 
 
-#chat-log {
-  background: var(--color-background);
+/* Fondo general del chat */
+/***************************************************
+ * CHAT GENERAL
+ ***************************************************/
+
+/* Fondo completo del panel de chat */
+#chat,
+#chat-popout,
+.chat-sidebar,
+.chat-log {
+  background: url("../ui/rock.jpg") repeat !important;
+  background-size: cover !important;
+  color: #d9c7a1; /*texto legible sobre la textura*/
 }
 
-#chat-log .message {
-  color: var(--color-message);
-  border-radius: 0;
-  padding: 0;
-  background: var(--background-message);
-  border: var(--border-message);
+/* Quitar el overlay negro que viene por defecto */
+
+#chat,
+#chat-popout,
+.chat-sidebar {
+  background-color: transparent !important;
 }
 
-#chat-log .message.whisper {
-  background: var(--color-background-alt);
-  border: 2px dashed #26cceead;
+
+/* Fondo de cada mensaje */
+
+.chat-message.vampire-chat {
+  background: 
+    linear-gradient(rgba(120, 6, 6, 0.45), rgba(20, 10, 12, 0.95)), /* granate oscuro */
+    url("../ui/rock.jpg") repeat;
+  background-size: cover;
+  border: 2px solid #6c4737;  
+  border-radius: 6px;
+  color: #d9c7a1;
+  padding: 6px;
+  margin-bottom: 6px;
+  .chat-message {
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.6);
+}
 }
 
-#chat-log .message.whisper.blind {
-  border-color: var(--color-header-background);
+.chat-message.mortal-chat{
+  background: 
+    linear-gradient(rgba(132, 203, 221, 0.45), rgba(14, 59, 128, 0.45)), /* granate oscuro */
+    url(".../ui/rock.jpg") repeat;
+  
+  background-size: cover;
+  background-blend-mode: multiply;
+  background-color: rgba(20, 40, 70, 0.6); /* tinte azul oscuro */
+  border: 2px solid #2c4a6c;
+  border-radius: 6px;
+  color: #d0e4ff; /* texto más claro */
+  margin-bottom: 6px;
+  .chat-message {
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.6);
+}
 }
 
-#chat-log .message .message-content {
- padding: 5px; 
+.chat-message.scion-chat{
+  background: 
+    linear-gradient(rgba(241, 212, 44, 0.45), rgba(139, 87, 37, 0.85)), /* granate oscuro */
+    url("systems/WOD20/ui/rock.jpg") repeat;
+  background-size: cover;
+  border: 2px solid #ce9d16;  
+  border-radius: 6px;
+  color: #d9c7a1;
+  padding: 6px;
+  margin-bottom: 6px;
+  .chat-message {
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.6);
+}
 }
 
-#chat-log .message .message-content > .chat-card, #chat-log .message .message-content > .dice-roll {
- margin: -5px; 
-}
-
-#chat-log .message .message-content .card-header {
-  background: var(--background-message-card-header);
-  margin-bottom: 5px;
-}
-#chat-log .message .message-content .card-content {
-  background: var(--background-message-card-content);
-}
-#chat-log .message .message-content .card-footer {
-  background: var(--background-message-card-footer);
-}
-
-#chat-log .message .message-header {
-  padding: 5px;
-  margin-bottom: 5px;
-  color: #d59861e6;
+/* Header (nombre del actor, hora, etc.) */
+.vampire-chat .message-header {
+  background: rgba(80, 30, 20, 0.1);
   border-bottom: 3px ridge #6c4737;
-  background: var(--message-header);
+  color: #d59861;
+  padding: 3px;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.mortal-chat .message-header {
+  background: rgba(20, 40, 70, 0.3);
+  border-bottom: 4px ridge #1f3a5c;
+  color: #a4c8ff;
+  padding: 3px;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+/* Contenido genérico */
+.chat-log .message .message-content {
+  padding: 2px;
+}
+
+
+/* Para mensajes de tipo desconocido/mortal (variante grisácea) */
+/** 
+.unknown-chat {
+  background: url("systems/WoD20/ui/rock.png") repeat;
+  background-size: cover;
+  background-blend-mode: multiply;
+  background-color: rgba(40, 40, 40, 0.6);
+  border: 2px solid #666666;
+  border-radius: 6px;
+  color: #e0e0e0; 
+
+.unknown-chat .message-header {
+  background: rgba(40, 40, 40, 0.3);
+  border-bottom: 4px ridge #555555;
+  color: #dcdcdc;
+}
+**/
+
+/***************************************************
+ * TIRADAS NORMALES (dice-roll)
+ ***************************************************/
+.chat-log .message .dice-roll {
+  background: rgba(20, 20, 20, 0.8);
+  border: 2px solid #6c4737;
+  border-radius: 4px;
+  margin-top: 4px;
+  padding: 6px;
+}
+
+.chat-log .message .dice-roll .dice-formula {
+  color: #f0e6d2;
+  font-weight: bold;
+}
+
+.chat-log .message .dice-roll .dice-total {
+  font-size: 1.4em;
+  font-weight: bold;
+  color: #ffd27f;
+}
+
+/***************************************************
+ * MENSAJES DE ACCIÓN RÁPIDA (shortAction-card)
+ ***************************************************/
+.chat-log .message .shortAction-card {
+  background: rgba(20, 20, 20, 0.8);
+  border: 2px solid #6c4737;
+  border-radius: 4px;
+  padding: 6px;
+  margin-top: 4px;
+  color: #e0d0b0;
+  font-style: italic;
+  min-height: 40px; /* se asegura que se vea aunque esté vacío */
+}
+
+/***************************************************
+ * ESTILOS POR TIPO DE PERSONAJE
+ ***************************************************/
+.chat-log .message.vampire-roll {
+  border-color: crimson;
+  box-shadow: 0 0 6px rgba(220, 20, 60, 0.6);
+}
+
+.chat-log .message.scion-roll {
+  border-color: gold;
+  box-shadow: 0 0 6px rgba(255, 215, 0, 0.6);
 }
 
 

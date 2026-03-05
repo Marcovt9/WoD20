@@ -53,18 +53,27 @@ export class MtAItemSheet extends foundry.appv1.sheets.ItemSheet {
     sheetData.config = CONFIG.MTA;
 
     const owner = this.actor;
-  
+
+    // Copia profunda de all_traits
     sheetData.all_traits = JSON.parse(JSON.stringify(CONFIG.MTA.all_traits));
 
-    for(const key in sheetData.all_traits) {
+    // Expandir listas de traits con protección
+    for (const key in sheetData.all_traits) {
       let t = sheetData.all_traits[key];
       t.list = t.list.reduce((prev, val) => {
         let ret = {};
-        Object.entries(CONFIG.MTA[val]).forEach(e => {
-          ret[ val + '.' + e[0] ] = e[1];
-        });
-
-        return {...prev, ...ret};
+        if (CONFIG.MTA[val]) {
+          Object.entries(CONFIG.MTA[val]).forEach(e => {
+            ret[val + '.' + e[0]] = e[1];
+          });
+        } else if (CONFIG.MTA.abilities?.[val]) {
+          Object.entries(CONFIG.MTA.abilities[val]).forEach(e => {
+            ret[val + '.' + e[0]] = e[1];
+          });
+        } else {
+          console.warn(`⚠️ Ni CONFIG.MTA[${val}] ni CONFIG.MTA.abilities[${val}] existen (all_traits[${key}])`);
+        }
+        return { ...prev, ...ret };
       }, {});
     }
 
@@ -73,52 +82,124 @@ export class MtAItemSheet extends foundry.appv1.sheets.ItemSheet {
 
     sheetData.custom_traits = [];
 
+    // Disciplinas propias de vampiros
     if (owner?.system.characterType === "Vampire") {
-      if(owner.system.disciplines_own) {
-        sheetData.custom_traits = sheetData.custom_traits.concat(Object.entries(owner?.system.disciplines_own).map(ele => [ele[0], ele[1].label]));
-        
-        for(const key in owner.system.disciplines_own) {
-          sheetData.all_traits.vampire_traits.list["disciplines_own." + key] = owner.system.disciplines_own[key].label;
+      if (owner.system.disciplines_own) {
+        sheetData.custom_traits = sheetData.custom_traits.concat(
+          Object.entries(owner.system.disciplines_own).map(ele => [ele[0], ele[1].label])
+        );
+
+        for (const key in owner.system.disciplines_own) {
+          sheetData.all_traits.vampire_traits.list["disciplines_own." + key] =
+            owner.system.disciplines_own[key].label;
         }
       }
     }
 
-    console.log("ADSFS", sheetData.custom_traits)
+    console.log("ADSFS", sheetData.custom_traits);
 
-    if (this.item.type === "discipline_power" || this.item.type === "devotion" || this.item.type === "rite" || owner?.system.characterType === "Vampire") {
+    // Disciplinas disponibles
+    if (
+      this.item.type === "discipline_power" ||
+      this.item.type === "devotion" ||
+      this.item.type === "rite" ||
+      owner?.system.characterType === "Vampire"
+    ) {
       sheetData.disciplines = [];
-      sheetData.disciplines = sheetData.disciplines.concat(Object.values(CONFIG.MTA.disciplines_common));
-      sheetData.disciplines = sheetData.disciplines.concat(Object.values(CONFIG.MTA.disciplines_unique));
-      if(owner?.system.disciplines_own) sheetData.disciplines = sheetData.disciplines.concat((Object.values(owner?.system.disciplines_own).map(d => d.label)));
+      if (CONFIG.MTA.disciplines_common) {
+        sheetData.disciplines = sheetData.disciplines.concat(Object.values(CONFIG.MTA.disciplines_common));
+      } else {
+        console.warn("⚠️ CONFIG.MTA.disciplines_common es undefined");
+      }
+      if (CONFIG.MTA.disciplines_unique) {
+        sheetData.disciplines = sheetData.disciplines.concat(Object.values(CONFIG.MTA.disciplines_unique));
+      } else {
+        console.warn("⚠️ CONFIG.MTA.disciplines_unique es undefined");
+      }
+      if (owner?.system.disciplines_own) {
+        sheetData.disciplines = sheetData.disciplines.concat(
+          Object.values(owner.system.disciplines_own).map(d => d.label)
+        );
+      }
     }
 
-
-    if (["container","cover"].includes(this.item.type)) {
+    // Inventario de contenedores
+    if (["container", "cover"].includes(this.item.type)) {
       item.system.contents ||= [];
       sheetData.inventory = this._getContainerInventory(item.system.contents);
     }
 
-    if (this.item.type === "discipline_power" || this.item.type === "devotion" || this.item.type === "rite" || owner?.system.characterType === "Vampire") {
+    // Atributos potenciales para vampiros
+    if (
+      this.item.type === "discipline_power" ||
+      this.item.type === "devotion" ||
+      this.item.type === "rite" ||
+      owner?.system.characterType === "Vampire"
+    ) {
       sheetData.potentialAttributesName = "Vampire Traits";
       sheetData.potentialAttributes = [];
-      sheetData.potentialAttributes.push({entries: Object.entries(CONFIG.MTA.disciplines_common), name: "disciplines_common"});
-      sheetData.potentialAttributes.push({entries: Object.entries(CONFIG.MTA.disciplines_unique), name: "disciplines_unique"});
-      if(owner?.system.disciplines_own) sheetData.potentialAttributes.push({entries: Object.entries(owner?.system.disciplines_own).map(ele => [ele[0], ele[1].label]), name: "disciplines_own"});
-      sheetData.potentialAttributes.push({entries: Object.entries(CONFIG.MTA.vampire_traits), name: "vampire_traits"});
 
+      if (CONFIG.MTA.disciplines_common) {
+        sheetData.potentialAttributes.push({
+          entries: Object.entries(CONFIG.MTA.disciplines_common),
+          name: "disciplines_common"
+        });
+      } else {
+        console.warn("⚠️ CONFIG.MTA.disciplines_common es undefined");
+      }
+
+      if (CONFIG.MTA.disciplines_unique) {
+        sheetData.potentialAttributes.push({
+          entries: Object.entries(CONFIG.MTA.disciplines_unique),
+          name: "disciplines_unique"
+        });
+      } else {
+        console.warn("⚠️ CONFIG.MTA.disciplines_unique es undefined");
+      }
+
+      if (owner?.system.disciplines_own) {
+        sheetData.potentialAttributes.push({
+          entries: Object.entries(owner.system.disciplines_own).map(ele => [ele[0], ele[1].label]),
+          name: "disciplines_own"
+        });
+      }
+
+      if (CONFIG.MTA.vampire_traits) {
+        sheetData.potentialAttributes.push({
+          entries: Object.entries(CONFIG.MTA.vampire_traits),
+          name: "vampire_traits"
+        });
+      } else {
+        console.warn("⚠️ CONFIG.MTA.vampire_traits es undefined");
+      }
+
+      // reconstruir disciplinas otra vez
       sheetData.disciplines = [];
-      sheetData.disciplines = sheetData.disciplines.concat(Object.values(CONFIG.MTA.disciplines_common));
-      sheetData.disciplines = sheetData.disciplines.concat(Object.values(CONFIG.MTA.disciplines_unique));
-      if(owner?.system.disciplines_own) sheetData.disciplines = sheetData.disciplines.concat((Object.values(owner?.system.disciplines_own).map(d => d.label)));
+      if (CONFIG.MTA.disciplines_common) {
+        sheetData.disciplines = sheetData.disciplines.concat(Object.values(CONFIG.MTA.disciplines_common));
+      }
+      if (CONFIG.MTA.disciplines_unique) {
+        sheetData.disciplines = sheetData.disciplines.concat(Object.values(CONFIG.MTA.disciplines_unique));
+      }
+      if (owner?.system.disciplines_own) {
+        sheetData.disciplines = sheetData.disciplines.concat(
+          Object.values(owner.system.disciplines_own).map(d => d.label)
+        );
+      }
     }
 
-    if(this.item.type === "merit") {
-      sheetData.specialMerit = CONFIG.MTA.SPECIAL_MERITS.some(merit => merit.name === this.item.name);
+    // Méritos especiales
+    if (this.item.type === "merit") {
+      sheetData.specialMerit = CONFIG.MTA.SPECIAL_MERITS?.some(merit => merit.name === this.item.name) || false;
     }
+
     sheetData.item = item;
     sheetData.system = item.system;
-    console.log(sheetData)
-    sheetData.enrichedDescription = TextEditor.enrichHTML(this.object.system.description, {async: false}); //FIXME: Put this into the sheets
+    console.log(sheetData);
+
+    // Descripción enriquecida
+    sheetData.enrichedDescription = TextEditor.enrichHTML(this.object.system.description, { async: false });
+
     return sheetData;
   }
 

@@ -120,6 +120,13 @@
   "MTA.Mental": "Mental",
   "MTA.Attribute": "Attribute",
   "MTA.Value": "Value",
+  "MTA.Roll": "Roll",
+  "MTA.DiceRoller": "Dice Roller",
+
+  "MTA.AutomaticSuccesses": "Automatic Successes",
+  "MTA.Difficulty": "Difficulty",
+  "MTA.Specialization": "Specialization",
+  "MTA.PhysicalDiscipline": "Physical Discipline",
 
   "MTA.SelectBloodline": "Select Bloodline", 
 
@@ -222,6 +229,10 @@
   "MTA.Kiasyd": "Kiasyd",
   "MTA.Nagaraja": "Nagaraja",
   
+  "MTA.AddPhysicalDiscipline": "Add Physical Discipline",
+  "MTA.NoDiscipline": "No",
+  "MTA.AddDisciplineToDice": "Add to Dice Pool",
+  "MTA.AddDisciplineToAutoSuccess": "Add to Auto Success",
 
   "MTA.DisciplineAuspex": "Auspex",
   "MTA.DisciplineCelerity": "Celerity",
@@ -279,7 +290,7 @@
   "MTA.TooltipCalcMaxVitae": "Calculate maximum Vitae.",
   "MTA.TooltipTypeVisible": "Should the character type be visible for players with limited permission?",
   "MTA.TooltipSkillTest": "Execute Skill test. Rolls the selected Attributes/Skills. Right-click executes a roll without modifiers.",
-  "MTA.TooltipPerceptionCheck": "Perception check. Rolls Wits + Composure. The result will be hidden to the player. Right-click executes a roll without modifiers.",
+  "MTA.TooltipPerceptionCheck": "Perception check. Rolls Perception derived trait. Right-click executes a roll without modifiers.",
   "MTA.TooltipMagazine": "Left-click to increase ammo, right-click to decrease. Only works if a magazine is loaded.",
   "MTA.TooltipReload": "Reload magazine. Requires a magazine with the correct cartridge and quantity > 0 in the inventory.",
   "MTA.TabAttributes": "Attributes",

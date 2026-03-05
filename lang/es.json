@@ -122,6 +122,14 @@
   "MTA.Mental": "Mental",
   "MTA.Attribute": "Atributo",
   "MTA.Value": "Valor",
+  "MTA.Roll": "Tirar",
+  "MTA.DiceRoller": "Lanzador de dados",
+
+  "MTA.AutomaticSuccesses": "Éxitos automáticos",
+  "MTA.Difficulty": "Dificultad",
+  "MTA.Specialization": "Especialización",
+  "MTA.PhysicalDiscipline": "Disciplina Física",
+
   "MTA.DisciplineAnimalism": "Animalismo",
   "MTA.DisciplineAuspex": "Auspex",
   "MTA.DisciplineCelerity": "Celeridad",
@@ -232,6 +240,12 @@
   "MTA.Kiasyd": "Kiasyd",
   "MTA.Nagaraja": "Nagaraja",
 
+
+  "MTA.AddPhysicalDiscipline": "Agregar Disciplina Física",
+  "MTA.NoDiscipline": "No",
+  "MTA.AddDisciplineToDice": "Sumar a la tirada",
+  "MTA.AddDisciplineToAutoSuccess": "Sumar éxitos automáticos",
+
   "MTA.DisciplineAbombwe": "Abombwe",
   "MTA.DisciplineBardo": "Bardo",
   "MTA.DisciplineChimerstry": "Quimerismo",
@@ -279,7 +293,7 @@
   "MTA.TooltipCalcMaxVitae": "Calcular vitae máxima.",
   "MTA.TooltipTypeVisible": "¿Debería ser visible el tipo de personaje para jugadores con permiso limitado?",
   "MTA.TooltipSkillTest": "Hacer una tirada con los atributos/habilidades seleccionados. Click derecho hace una tirada sin modificadores.",
-  "MTA.TooltipPerceptionCheck": "Tirada de percepción con Astucia + Compostura. El resultado será oculto para el jugador. Click derecho hace una tirada sin modificadores.",
+  "MTA.TooltipPerceptionCheck": "Tirada de percepción con el rasgo derivado Percepción. Click derecho hace una tirada sin modificadores.",
   "MTA.TooltipMagazine": "Click izquierdo para incrementar munición, derecho para reducirla. Sólo funciona si hay un cargador instalado.",
   "MTA.TooltipReload": "Recargar arma. Requiere un cargador con cartuchos adecuados y cantidad > 0 en el inventario.",
   "MTA.TabAttributes": "Atributos",
@@ -493,7 +507,7 @@
     "necromancy": "Nigromancia",
     "obtenebration": "Obtenebración",
     "ogham": "Ogham",
-    "protean": "Proteanismo",
+    "protean": "Protean",
     "quietus_sorcerer": "Quietus (Hechicero)",
     "quietus_visier": "Quietus (Visir)",
     "quietus_warrior": "Quietus (Guerrero)",

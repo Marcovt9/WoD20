@@ -5,7 +5,7 @@
 
     <div>
       <dl>
-        <dt>Pool de dados:</dt>
+        <dt>{{localize "MTA.DicePool"}}:</dt>
         <dd>
           <div class="niceNumber" onmousedown="let v = event.target.textContent; let i = this.querySelectorAll('input')[0]; if(v=='+'){i.value++; i.dispatchEvent(new Event('input'))} if(v=='−'){i.value--; i.dispatchEvent(new Event('input'))}">
             <div class="theNumber first">
@@ -20,8 +20,8 @@
             </div>
           </div>
         </dd>
-        
-        <dt>Éxitos automáticos:</dt>
+
+        <dt>{{localize "MTA.AutomaticSuccesses"}}:</dt>
         <dd>
           <div class="niceNumber" onmousedown="let j = event.target.textContent; let k = this.querySelectorAll('input')[0]; if(j=='+'){k.value++; k.dispatchEvent(new Event('input'))} if(j=='−'){k.value--; k.dispatchEvent(new Event('input'))}">
             <div class="theNumber first">
@@ -37,7 +37,7 @@
           </div>
         </dd>
 
-        <dt>Dificultad:</dt>
+        <dt>{{localize "MTA.Difficulty"}}:</dt>
         <dd>
           <div class="niceNumber" onmousedown="let l = event.target.textContent; let m = this.querySelectorAll('input')[0]; if(l=='+'){m.value++; m.dispatchEvent(new Event('input'))} if(l=='−'){m.value--; m.dispatchEvent(new Event('input'))}">
             <div class="theNumber first">
@@ -53,17 +53,27 @@
           </div>
         </dd>
 
-        <dt>Especialización:</dt>
+        <dt>{{localize "MTA.Specialization"}}:</dt>
         <dd>
           <input type="checkbox" name="hasSpecialization" />
         </dd>
+
+        <!-- NUEVO BLOQUE: DISCIPLINAS FÍSICAS -->
+      <dt>{{localize "MTA.PhysicalDiscipline"}}:</dt>
+      <dd>
+        <select name="disciplineMode">
+          <option value="none">{{localize "MTA.NoDiscipline"}}</option>
+          <option value="dice">{{localize "MTA.AddDisciplineToDice"}}</option>
+          <option value="autosuccess">{{localize "MTA.AddDisciplineToAutoSuccess"}}</option>
+        </select>
+      </dd>
 
       </dl>
     </div>
 
     <div>
       <div class="megaBtn">
-        <button type="button" class="button roll-execute stoneButton">Tirar</button>
+        <button type="button" class="button roll-execute stoneButton">{{localize "MTA.Roll"}}</button>
       </div>
     </div>
 

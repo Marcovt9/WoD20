@@ -492,15 +492,26 @@ export class MtAActorSheet extends foundry.appv1.sheets.ActorSheet {
     // Macros
 
     html.find('.perceptionButton').mousedown(ev => {
+
+      let autoSuccess = 0;
+      let auspexValue = 0;
+      // Verificamos si es Scion
+      if (this.actor.system.characterType === "Scion") {
+        autoSuccess = this.actor.system?.scion?.epic_attributes?.epic_perception?.value ?? 0;
+      } else {
+        // Cualquier otro tipo usa Auspex
+        auspexValue = this.actor.system?.disciplines_common?.auspex?.value ?? 0;
+      }
+
       switch (ev.which) {
         case 1:
-          this.actor.rollPerception(false, true);
+          this.actor.rollPerception(false, true, 0, autoSuccess, auspexValue);
           break;
         case 2:
           break;
         case 3:
           //Quick Roll
-          this.actor.rollPerception(true, true);
+          this.actor.rollPerception(true, true, 0, autoSuccess, auspexValue);
           break;
       }
 

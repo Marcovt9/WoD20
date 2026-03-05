@@ -10,6 +10,10 @@ import { MTA } from "./config.js";
 import { TokenHotBar } from "./token-macrobar.js";
 import { TokenMTA } from "./token.js";
 
+const DICE_ROLLER_MACRO_FLAG = "diceRoller";
+const DICE_ROLLER_MACRO_IMG = "systems/WoD20/icons/gui/d10.svg";
+const DICE_ROLLER_MACRO_COMMAND = "game.mta?.openDiceRoller?.();";
+
 /* -------------------------------------------- */
 /*  Foundry VTT Initialization                  */
 /* -------------------------------------------- */
@@ -67,6 +71,12 @@ Hooks.once("init", async function () {
 
   // Registrar settings aquí (game ya existe)
   registerSystemSettings();
+  game.mta = game.mta || {};
+  game.mta.openDiceRoller = () => {
+    const diceRoller = new DiceRollerDialogue({});
+    diceRoller.render(true);
+    return diceRoller;
+  };
 
   // Registrar sheets
   foundry.documents.collections.Actors.unregisterSheet("core", foundry.appv1.sheets.ActorSheet);
@@ -77,53 +87,7 @@ Hooks.once("init", async function () {
   // Preload Handlebars Templates
   templates.preloadHandlebarsTemplates();
   templates.registerHandlebarsHelpers();
-});
 
-/**
- * Localización de CONFIG
- */
-Hooks.once("setup", function () {
-  const toLocalize = [
-    "attributes_physical",
-    "attributes_social",
-    "attributes_mental",
-    "skills_physical",
-    "skills_social",
-    "skills_mental",
-    "derivedTraits",
-    "disciplines_common",
-    "disciplines_unique",
-    "vampire_traits",
-    "scion_traits"
-  ];
-
-  const noSort = [
-    "attributes_physical",
-    "attributes_social",
-    "attributes_mental",
-    "derivedTraits"
-  ];
-
-  for (let o of toLocalize) {
-    const localized = Object.entries(CONFIG.MTA[o]).map(e => {
-      return [e[0], game.i18n.localize(e[1])];
-    });
-    if (!noSort.includes(o)) localized.sort((a, b) => a[1].localeCompare(b[1]));
-    CONFIG.MTA[o] = localized.reduce((obj, e) => {
-      obj[e[0]] = e[1];
-      return obj;
-    }, {});
-  }
-});
-
-/**
- * Once ready
- */
-Hooks.once("ready", function () {
-  CONFIG.MTA.TOKENBAR = TokenHotBar.tokenHotbarInit();
-  foundry.utils.debounce(createTokenBar, 200);
-
-  // 👇 Ahora este hook se engancha en ready, con settings ya registradas
   Hooks.on("renderChatMessage", (message, html, data) => {
     if (game.settings.get("mta", "autoCollapseItemDescription")) {
       html.find(".card-description").hide();
@@ -139,6 +103,14 @@ Hooks.once("ready", function () {
 
     const actor = game.actors.get(data.message.speaker.actor);
     const senderName = html.find(".message-sender");
+
+    // 👇 Marcar mensajes según characterType
+    if (actor) {
+      const type = actor.system?.characterType || "mortal";
+      html.addClass(`${type.toLowerCase()}-chat`);
+    } else {
+      html.addClass(`mortal-chat`);
+    }
 
     if (actor && !actor.getUserLevel(game.user)) {
       if (
@@ -160,6 +132,80 @@ Hooks.once("ready", function () {
       btn.style.display = "none";
     });
   });
+
+  // 2. Cuando se carga el chat completo (ej: al recargar Foundry)
+  Hooks.on("renderChatLog", (app, html, data) => {
+    html.find(".message").each((i, el) => {
+      const msgId = el.dataset.messageId;
+      const message = game.messages.get(msgId);
+      if (!message) return;
+
+      const actor = game.actors.get(message.speaker.actor);
+      if (actor) {
+        const type = actor.system?.characterType || "unknown";
+        el.classList.add(`${type.toLowerCase()}-chat`);
+      } else {
+        el.classList.add(`unknown-chat`);
+      }
+    });
+  });
+
+
+});
+
+/**
+ * Localización de CONFIG
+ */
+Hooks.once("setup", function () {
+  const toLocalize = [
+    "attributes_physical",
+    "attributes_social",
+    "attributes_mental",
+    "derivedTraits",
+    "disciplines_common",
+    "disciplines_unique",
+    "vampire_traits",
+    "scion_traits"
+  ];
+
+  const noSort = [
+    "attributes_physical",
+    "attributes_social",
+    "attributes_mental",
+    "derivedTraits"
+  ];
+
+  for (let o of toLocalize) {
+    if (!CONFIG.MTA[o]) {
+      console.warn(`⚠️ No se encontró CONFIG.MTA.${o}, se salta en la localización`);
+      continue;
+    }
+
+    const localized = Object.entries(CONFIG.MTA[o]).map(([k, v]) => {
+      return [k, game.i18n.localize(v)];
+    });
+
+    if (!noSort.includes(o)) {
+      localized.sort((a, b) => a[1].localeCompare(b[1]));
+    }
+
+    CONFIG.MTA[o] = localized.reduce((obj, [k, v]) => {
+      obj[k] = v;
+      return obj;
+    }, {});
+  }
+});
+
+/**
+ * Once ready
+ */
+Hooks.once("ready", async function () {
+  if (game.user.isGM) {
+    await ensureDiceRollerMacro();
+  }
+  CONFIG.MTA.TOKENBAR = TokenHotBar.tokenHotbarInit();
+  foundry.utils.debounce(createTokenBar, 200);
+
 });
 
 Hooks.on("renderChatLog", (app, html, data) => ItemMtA.chatListeners(html));
@@ -168,8 +214,7 @@ $(document).ready(() => {
   const diceIconSelector = "#chat-controls .chat-control-icon .fa-dice-d20";
   $(document).on("click", diceIconSelector, ev => {
     ev.preventDefault();
-    let diceRoller = new DiceRollerDialogue({});
-    diceRoller.render(true);
+    game.mta?.openDiceRoller?.();
   });
 });
 
@@ -195,6 +240,44 @@ Hooks.on("renderActorDirectory", (app, html, data) => {
     }
   });
 });
+
+
+async function ensureDiceRollerMacro() {
+  const hasDiceRollerFlag = macro => {
+    const flags = macro.flags || {};
+    return flags?.WoD20?.macroType === DICE_ROLLER_MACRO_FLAG || flags?.mta?.macroType === DICE_ROLLER_MACRO_FLAG;
+  };
+
+  const macro = game.macros.find(m =>
+    hasDiceRollerFlag(m) ||
+    m.command?.trim() === DICE_ROLLER_MACRO_COMMAND ||
+    m.name === game.i18n.localize("MTA.DiceRoller")
+  );
+  if (macro) return macro;
+
+  const name = game.i18n.localize("MTA.DiceRoller");
+  const observerLevel =
+    foundry?.CONST?.DOCUMENT_PERMISSION_LEVELS?.OBSERVER ??
+    foundry?.CONST?.DOCUMENT_OWNERSHIP_LEVELS?.OBSERVER ??
+    CONST?.DOCUMENT_PERMISSION_LEVELS?.OBSERVER ??
+    CONST?.DOCUMENT_OWNERSHIP_LEVELS?.OBSERVER ??
+    2;
+
+  return Macro.create({
+    name,
+    type: "script",
+    img: DICE_ROLLER_MACRO_IMG,
+    command: DICE_ROLLER_MACRO_COMMAND,
+    flags: {
+      WoD20: {
+        macroType: DICE_ROLLER_MACRO_FLAG
+      }
+    },
+    ownership: {
+      default: observerLevel
+    }
+  }, { renderSheet: false });
+}
 
 
 const createTokenBar = () => {

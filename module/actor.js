@@ -38,17 +38,25 @@ export class ActorMtA extends Actor {
       soak_agg: {value: 0, mod: 0}
     };
 
-    if(!systemData.epic_attributes) systemData.epic_attributes = {
-      epic_strength: {value: 0, mod: 0},
-      epic_charisma: {value: 0, mod: 0},
-      epic_perception: {value: 0, mod: 0},
-      epic_dexterity: {value: 0, mod: 0},
-      epic_manipulation: {value: 0, mod: 0},
-      epic_intelligence: {value: 0, mod: 0},
-      epic_stamina: {value: 0, mod: 0},
-      epic_appearance: {value: 0, mod: 0},
-      epic_wits: {value: 0, mod: 0}
-    };
+    // Asegurar que systemData.scion existe
+    if (!systemData.scion) systemData.scion = {};
+
+    // Asegurar que epic_attributes existe solo si el personaje es Scion
+    if (systemData.characterType === "Scion") {
+      if (!systemData.scion.epic_attributes) {
+        systemData.scion.epic_attributes = {
+          epic_strength: { value: 0, mod: 0 },
+          epic_charisma: { value: 0, mod: 0 },
+          epic_perception: { value: 0, mod: 0 },
+          epic_dexterity: { value: 0, mod: 0 },
+          epic_manipulation: { value: 0, mod: 0 },
+          epic_intelligence: { value: 0, mod: 0 },
+          epic_stamina: { value: 0, mod: 0 },
+          epic_appearance: { value: 0, mod: 0 },
+          epic_wits: { value: 0, mod: 0 }
+        };
+      }
+    }
 
     //Get modifiers from items
     let item_mods = this.items.reduce((acc, item) => {
@@ -145,7 +153,7 @@ export class ActorMtA extends Actor {
         console.warn("CofD: The trait does not support the effect system at the moment. " + e.name, this.name);
         return;
       }
-    });  https://chatgpt.com/g/g-p-67a9f9984f7c8191ad0aa9390d1bc086-programacion-sistema-foundryvtt/c/67a9f9a9-e5e0-8010-b993-89b215358fd4
+    }); 
     derivedTraitBuffs.push(...itemBuffs.filter( e => e.name.split('.')[0] === "derivedTraits" ));
 
     // Compute derived traits
@@ -158,22 +166,22 @@ export class ActorMtA extends Actor {
           if (systemData.epic_attributes[attribute].value == 0){
             systemData.epic_attributes[attribute].mod = 0;
           } else {
-          systemData.epic_attributes[attribute].mod = 0.5 * systemData.epic_attributes[attribute].value * systemData.epic_attributes[attribute].value - 0.5 * systemData.epic_attributes[attribute].value + 1; 
+          systemData.scion.epic_attributes[attribute].mod = 0.5 * systemData.scion.epic_attributes[attribute].value * systemData.scion.epic_attributes[attribute].value - 0.5 * systemData.scion.epic_attributes[attribute].value + 1; 
         }
       }
       };
 
 
-      epic_str =systemData.epic_attributes.epic_strength.mod;
-      epic_dex =systemData.epic_attributes.epic_dexterity.mod;
-      epic_sta =systemData.epic_attributes.epic_stamina.mod;
-      epic_cha =systemData.epic_attributes.epic_charisma.mod;
-      epic_man =systemData.epic_attributes.epic_manipulation.mod;
-      epic_app =systemData.epic_attributes.epic_appearance.mod;
-      epic_per =systemData.epic_attributes.epic_perception.mod;
-      epic_int =systemData.epic_attributes.epic_intelligence.mod;
-      epic_wit =systemData.epic_attributes.epic_wits.mod;
-    } 
+      epic_str =systemData.scion.epic_attributes.epic_strength.mod;
+      epic_dex =systemData.scion.epic_attributes.epic_dexterity.mod;
+      epic_sta =systemData.scion.epic_attributes.epic_stamina.mod;
+      epic_cha =systemData.scion.epic_attributes.epic_charisma.mod;
+      epic_man =systemData.scion.epic_attributes.epic_manipulation.mod;
+      epic_app =systemData.scion.epic_attributes.epic_appearance.mod;
+      epic_per =systemData.scion.epic_attributes.epic_perception.mod;
+      epic_int =systemData.scion.epic_attributes.epic_intelligence.mod;
+      epic_wit =systemData.scion.epic_attributes.epic_wits.mod;
+    }
 
     if (this.type === "character") {
       const str = systemData.attributes_physical.strength.final + epic_str;
@@ -185,26 +193,12 @@ export class ActorMtA extends Actor {
       const per = systemData.attributes_mental.perception.final + epic_per;
       const int  = systemData.attributes_mental.intelligence.final + epic_int;
       const wit = systemData.attributes_mental.wits.final + epic_wit;
-      const awr = systemData._physical.awareness.final;
-      const ath = systemData.skills_physical.athletics.final;
-      const bra = systemData.skills_physical.brawl.final;
-      const mel = systemData.skills_mental.melee.final;
       
-      let woundPenalty = 0;
-      let agg = systemData.health.max - systemData.health.aggravated;
-      let lethal = systemData.health.max - systemData.health.lethal - agg;
-
-      if(agg + lethal >= systemData.health.max * 0.8){
-        woundPenalty = -4;
-      }
-      else if(agg + lethal >= systemData.health.max * 0.5){
-        woundPenalty = -2;
-      }
-      else if(agg + lethal >= systemData.health.max * 0.2){
-        woundPenalty = -1;
-      }
-  
-      woundPenalty = Math.min(woundPenalty+epic_sta,0)
+      const ath = systemData.skills_scion_1.athletics.final;
+      const bra = systemData.skills_scion_1.brawl.final;
+      const mel = systemData.skills_scion_3.melee.final;
+      
+      let woundPenalty = this.getWoundPenalties();
 
       CT.dv_penalty.value = systemData.age;
       CT.dodge_dv.value = Math.ceil( (dex + ath + leg + CT.dodge_dv.mod) / 2) - CT.dv_penalty.value + woundPenalty;
@@ -214,25 +208,28 @@ export class ActorMtA extends Actor {
       CT.soak_lethal.value = epic_sta + CT.soak_lethal.mod;
       CT.soak_agg.value = epic_sta + CT.soak_agg.mod;
 
-
       if (this.system.characterType == "Scion"){
+        const awr = systemData.skills_scion_1.awareness.final;
         this.system.scion_traits.legend_points.max = this.system.scion_traits.legend.value * this.system.scion_traits.legend.value;
         CT.soak_lethal.value += Math.ceil( systemData.attributes_physical.stamina.final  / 2)
         der.initiativeMod.value = awr + wit;
         der.speed.value = (6 + dex + woundPenalty) * 2;
+        der.perception.value = per + awr;
       } else if (this.system.characterType == "Vampire"){
+        const awr = systemData.talents.alertness.value;
         der.initiativeMod.value = dex + wit + this.system.disciplines_common.celerity.value;
         der.speed.value = 20 + 3 *(dex + this.system.attributes_physical.dexterity.value);
         // der.celerity_speed.value = 20 + 3 *(dex + this.system.attributes_physical.dexterity.value);
+        der.perception.value = per + awr;
       } else{
+        const awr = systemData.talents.alertness.value;
         der.initiativeMod.value = dex + wit;
         der.speed.value = 20 + 3 *dex;
-      }
-
-      
+        der.perception.value = per + awr;
+      }     
 
       der.health.value = systemData.health.max;
-      der.perception.value = per + awr;
+      
     }
 
 
@@ -281,8 +278,6 @@ export class ActorMtA extends Actor {
 
     if (!foundry.utils.isEmpty(tokenUpdateData)) this.prototypeToken.updateSource(tokenUpdateData);
   }
-
-
 
   /** @override */
   static async create(data, options = {}) {
@@ -353,24 +348,28 @@ export class ActorMtA extends Actor {
         
         let ret = 0;
         let flv = "";
-        let att = "epic_" + cur.split('.')[1];
-        if (autoSuccess == 0){
-        autoSuccess = systemData.epic_attributes[att]?.mod || 0;
+        if (systemData.characterType === "Scion") {
+          let att = "epic_" + cur.split('.')[1];
+            if (autoSuccess == 0){
+            autoSuccess = systemData.scion.epic_attributes[att]?.mod || 0;
+          }
         }
+
         ret = cur.split('.').reduce((o,i) => {
           if(o != undefined && o[i] != undefined) return o[i];
           else return undefined;
         }, systemData);
 
         if(!Number.isInteger(ret)) {
-          if(typeof ret.max == 'number') ret = ret.max; // E.g. Willpower, ..
-          else if(typeof ret.final == 'number') ret = ret.final;
-          else if(typeof ret.value == 'number') ret = ret.value;
+          if (ret && typeof ret.max === 'number') ret = ret.max;
+          else if (ret && typeof ret.final === 'number') ret = ret.final;
+          else if (ret && typeof ret.value === 'number') ret = ret.value;
           else {
             ret = 0;
             console.warn("CofD: A roll attribute could not be resolved. " + cur);
           }
         }
+        
         if(cur.split('.')[0] === "disciplines_own") flv = cur.split('.').reduce((o,i)=> o[i], systemData).label;
         else flv = game.i18n.localize("MTA." + cur);
 
@@ -429,10 +428,13 @@ export class ActorMtA extends Actor {
    * Executes a perception roll using Composure + Wits.
    * if hidden is set, the roll is executed as a blind GM roll.
    */
-  rollPerception(quickRoll, hidden, actorOverride) {
+  rollPerception(quickRoll, hidden, actorOverride, autoSuccess=0, auspexValue=0) {
     const data = this.system;
     let dicepool = data.derivedTraits.perception.final;
     let flavor = "Perception";
+    if(auspexValue > 0) {
+      flavor += `. ${game.i18n.localize("MTA.DisciplineAuspex")} (${auspexValue})`;
+    }
     if (quickRoll) DiceRollerDialogue.rollToChat({
       dicePool: dicepool,
       flavor: flavor,
@@ -553,8 +555,7 @@ export class ActorMtA extends Actor {
 
 
   /**
-   * Calculates and sets the maximum health for the actor using the formula
-   * Stamina.
+   * Calculates and sets the maximum health for the actor
    * If health is set lower than any damage, the damage is lost.
    */
   calculateAndSetMaxHealth() {
@@ -598,8 +599,6 @@ export class ActorMtA extends Actor {
 
   /**
    * Calculates and sets the maximum splat-specific resource for the actor.
-   * Mage: Mana (determined by Gnosis)
-   * Vampire: Vitae (determined by Generation)
    */
   calculateAndSetMaxResource() {
     const system = this.system;

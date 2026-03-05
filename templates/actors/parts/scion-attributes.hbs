@@ -128,15 +128,15 @@
   <h4>{{ localize "MTA.EpicAttributes" }}</h4>
   <div class="gold-border"></div>
   <div class="armourGrid">
-    {{#each config.epic_attributes as |cvalue ckey|}}
-      {{#with (lookup ../system.epic_attributes ckey)}}
+    {{#each config.scion.epic_attributes as |cvalue ckey|}}
+      {{#with (lookup ../system.scion.epic_attributes ckey)}}
         <span>
           <label class="button attribute-button" for="{{cvalue}}{{../../actor.id}}">
             {{localize cvalue}}
           </label>
         </span>
         <div class="niceNumber digits2">
-          <input name="system.epic_attributes.{{ckey}}.value"
+          <input name="system.scion.epic_attributes.{{ckey}}.value"
                  type="text"
                  placeholder="0"
                  data-dtype="Number"
