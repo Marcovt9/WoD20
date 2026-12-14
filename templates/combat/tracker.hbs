@@ -1,0 +1,67 @@
+<section class="wod20-combat-body" data-phase="{{wod.phase}}">
+  {{#if wod}}
+  <div class="wod20-combat-phase" aria-live="polite">
+    <strong>{{localize wod.phaseLabel}}</strong>
+    <p>{{localize wod.hint}}</p>
+    {{#if wod.currentName}}<p class="wod20-current">{{wod.currentName}}</p>{{/if}}
+    {{#if wod.isInitiative}}<p>{{localize "WOD20.Combat.Pending"}}: {{wod.pending}}</p>{{/if}}
+  </div>
+  {{/if}}
+  <ol class="combat-tracker plain">
+    {{#each turns}}
+    <li class="combatant {{css}}" data-combatant-id="{{id}}" data-action="activateCombatant">
+      <img class="token-image" src="{{img}}" alt="{{name}}" loading="lazy">
+      <div class="token-name">
+        <strong class="name">{{name}}</strong>
+        <div class="combatant-controls">
+          {{#if @root.user.isGM}}
+          <button type="button" class="inline-control combatant-control icon fa-solid fa-eye-slash {{#if hidden}}active{{/if}}"
+                  data-action="toggleHidden" aria-label="{{localize 'COMBAT.ToggleVis'}}"></button>
+          <button type="button" class="inline-control combatant-control icon fa-solid fa-skull {{#if isDefeated}}active{{/if}}"
+                  data-action="toggleDefeated" aria-label="{{localize 'COMBAT.ToggleDead'}}"></button>
+          {{/if}}
+          {{#if canPing}}
+          <button type="button" class="inline-control combatant-control icon fa-solid fa-bullseye-arrow"
+                  data-action="pingCombatant" aria-label="{{localize 'COMBAT.PingCombatant'}}"></button>
+          {{/if}}
+          <div class="token-effects" data-tooltip-html="{{effects.tooltip}}">
+            {{#each effects.icons}}<img class="token-effect" src="{{img}}" alt="{{name}}">{{/each}}
+          </div>
+        </div>
+        {{#if wodLate}}<small>{{localize "WOD20.Combat.NextRoundParticipant"}}</small>{{/if}}
+        {{#if wodExcluded}}<small>{{localize "WOD20.Combat.Excluded"}}</small>{{/if}}
+        {{#if wodCanDeclare}}
+        <div class="wod20-intention-editor">
+          <textarea class="wod20-intention-input" rows="2" maxlength="2000"
+                    name="declaration-{{wodDraftKey}}" data-draft-key="{{wodDraftKey}}"
+                    aria-label="{{localize 'WOD20.Combat.Intention'}}">{{wodDraft}}</textarea>
+        </div>
+        {{else if wodIntention}}
+        <p class="wod20-intention">{{wodIntention}}</p>
+        {{/if}}
+      </div>
+      <div class="wod20-combat-stats">
+        {{#if resource includeZero=true}}
+        <div class="token-resource">
+          <span class="wod20-stat-label">{{localize "WOD20.Combat.Health"}}</span>
+          <span class="resource">{{resource}}</span>
+        </div>
+        {{/if}}
+        <div class="token-initiative">
+          <span class="wod20-stat-label">{{localize "MTA.Initiative"}}</span>
+        {{#if initiative includeZero=true}}
+          {{#if wodEditInitiative}}
+          <input type="text" class="initiative-input" inputmode="numeric" value="{{initiative}}" aria-label="{{localize 'COMBAT.InitiativeScore'}}">
+          {{else}}<span>{{initiative}}</span>{{/if}}
+        {{else if isOwner}}
+          {{#if wodCanRoll}}
+          <button type="button" class="combatant-control roll" data-action="rollInitiative" aria-label="{{localize 'COMBAT.InitiativeRoll'}}"
+                  style="--initiative-icon: url('{{@root.initiativeIcon.icon}}'); --initiative-icon-hover: url('{{@root.initiativeIcon.hover}}');"></button>
+          {{/if}}
+        {{/if}}
+        </div>
+      </div>
+    </li>
+    {{/each}}
+  </ol>
+</section>

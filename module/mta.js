@@ -9,6 +9,9 @@ import * as templates from "./templates.js";
 import { MTA } from "./config.js";
 import { TokenHotBar } from "./token-macrobar.js";
 import { TokenMTA } from "./token.js";
+import { WoDCombat } from "./combat.mjs";
+import { WoDCombatant } from "./combatant.mjs";
+import { WoDCombatTracker } from "./combat-tracker.mjs";
 
 const DICE_ROLLER_MACRO_FLAG = "diceRoller";
 const DICE_ROLLER_MACRO_IMG = "systems/WoD20/icons/gui/d10.svg";
@@ -19,6 +22,13 @@ const DICE_ROLLER_MACRO_COMMAND = "game.mta?.openDiceRoller?.();";
 /* -------------------------------------------- */
 
 Hooks.once("init", async function () {
+  // Foundry registers core.language and loads translations after init. Its saved client
+  // preference still takes precedence; this only supplies WoD20's default language.
+  if (game.i18n.lang !== "es") {
+    game.i18n.lang = "es";
+    game.i18n.defaultModule = "core";
+  }
+
   console.log(`Initializing MtA System`);
   CONFIG.debug.hooks = false;
 
@@ -29,6 +39,9 @@ Hooks.once("init", async function () {
   CONFIG.Item.documentClass = ItemMtA;
   CONFIG.Actor.documentClass = ActorMtA;
   CONFIG.Token.objectClass = TokenMTA;
+  CONFIG.Combat.documentClass = WoDCombat;
+  CONFIG.Combatant.documentClass = WoDCombatant;
+  CONFIG.ui.combat = WoDCombatTracker;
 
   // V13+: Cambiar duración de activación de tooltips
   if (ui.tooltip) {

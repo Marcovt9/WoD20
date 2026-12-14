@@ -14,7 +14,7 @@
     "maximum": "13"
   },
   "esmodules": ["module/mta.js"],
-  "styles": ["styles/default.css", "styles/override.css"],
+  "styles": ["styles/default.css", "styles/override.css", "styles/combat.css"],
   "packs": [
     {
       "name": "macros",

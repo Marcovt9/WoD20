@@ -562,7 +562,7 @@ export class ActorMtA extends Actor {
     const system = this.system;
     const maxHealth_old = system.health.max;
     let maxHealth = system.derivedTraits.health.value;
-    if(system.characterType === "Vampire") maxHealth = 3 + Math.max(13-system.vampire_traits.generation.value, 0) + system.attributes_physical.stamina.final;
+    if(system.characterType === "Vampire") maxHealth = 15 + Math.max(13-system.vampire_traits.generation.value, 0);
     if(system.characterType === "Scion") maxHealth = 7 + system.scion_traits.legend.value;
 
     let diff = maxHealth - maxHealth_old;
